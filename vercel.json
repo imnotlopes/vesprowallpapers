@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:caminho((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "vesprowallpapers.vercel.app"
+        }
+      ],
+      "destination": "https://br.vesprowallpapers.com/:caminho",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
