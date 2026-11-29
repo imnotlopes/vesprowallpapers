@@ -31,6 +31,8 @@ const CENTAVOS = { stripe: true, kashpay: true };
 const PELO_NOME = [
   // downsell "Coleções VESPRO™ + 200 Exclusivas": tudo que já saiu, sem o acesso VIP (coleções futuras)
   [/cole[cç][oõ]es vespro/, ["signature", "shadows", "sporting", "movies", "exclusivas"]],
+  // o mesmo downsell nos EUA (KashPay): oferta "VESPRO™ Collections + 200 Exclusives", dentro do produto do Archive
+  [/vespro\W{0,3}collections|collections \+ 200/, ["signature", "shadows", "sporting", "movies", "exclusivas"]],
   [/acervo|archive/, ["acervo"]],
   [/expans|exclusiv/, ["exclusivas"]],          // "+150 Wallpapers · Expansão Exclusiva" (antes do "150")
   [/shadows.*sporting.*movies|3 em 1|3 cole/, ["shadows", "sporting", "movies"]],
