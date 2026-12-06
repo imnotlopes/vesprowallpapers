@@ -24,6 +24,7 @@
 <script>
 window.VESPRO_CONFIG = {
   metaPixelId: "1781303226340709",
+  tiktokPixelId: "DCAT4EBC77U56QARDGP0",  // TikTok Ads (pixel da página BR). A compra é registrada no checkout pela integração TikTok da Wiapy
   clarityId: "yyc0uitibt",  // Microsoft Clarity: cole aqui o ID do projeto (clarity.microsoft.com > Configurações > Visão geral)
   checkout: {
     completa: "https://pay.wiapy.com/7fmmsK964ZH8",         // Coleção Completa (150) · R$ 21,90 (botão do card)
@@ -40,6 +41,20 @@ window.VESPRO_CONFIG = {
   fbq('init', id);
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {content_name: 'Coleção de wallpapers', content_type: 'product', currency: 'BRL', value: 12.90});
+})();
+</script>
+<script>
+/* Pixel do TikTok: visita e ViewContent aqui; o clique no checkout vira ClickButton (mais abaixo).
+   InitiateCheckout e a compra saem do próprio checkout da Wiapy (Integrações > TikTok Ads), para não duplicar. */
+(function(){
+  var id = (window.VESPRO_CONFIG.tiktokPixelId || "").trim();
+  if (!id || /^(localhost|127\.)/.test(location.hostname)) return;
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+    ttq.load(id);
+    ttq.page();
+  }(window, document, 'ttq');
+  ttq.track('ViewContent', {contents: [{content_id: 'vespro-colecao', content_type: 'product', content_name: 'Coleção de wallpapers'}], value: 12.90, currency: 'BRL'});
 })();
 </script>
 <script>
@@ -962,6 +977,7 @@ body{-webkit-touch-callout:none}
       }catch(e){}
       // O checkout da Wiapy já dispara o InitiateCheckout oficial (mesmo pixel); aqui só um evento próprio do clique, para não duplicar
       if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:parseFloat(a.dataset.value),currency:'BRL',content_name:a.dataset.name});
+      if(window.ttq) ttq.track('ClickButton',{contents:[{content_id:a.dataset.checkout,content_type:'product',content_name:a.dataset.name}],value:parseFloat(a.dataset.value),currency:'BRL'});
       if(window.clarity){ clarity('set','plano',a.dataset.checkout); clarity('event','clique_checkout_'+a.dataset.checkout); }
     });
   });
