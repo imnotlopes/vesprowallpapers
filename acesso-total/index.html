@@ -227,6 +227,11 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 .cr-total{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:800;font-size:18px;color:var(--gold)}
 .c-cred{text-align:center;font-size:14px;color:#cfd3d8;margin:0 0 8px}
 .c-cred .menos{color:#9fe7bf}
+.c-cred s,.cr-cheio s{color:#c97070}
+.convite{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,184,120,.45);border-radius:999px;padding:5px 12px;margin:0 0 10px}
+.cr-cheio{color:#cfd3d8}
+.cr-nota{font-size:13px;line-height:1.5;color:#9fe7bf;margin:10px 0 0}
+.cr-nota i{font-style:normal;margin-right:4px}
 .btn-topo{text-align:center;margin:14px 0 4px}
 .modo-credito .btn-topo.so-credito{display:block}
 .c-ancora{text-align:center;font-size:14px;line-height:1.5;color:#cfd3d8;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(217,184,120,.08)}
@@ -246,33 +251,26 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 </head>
 <body>
 
-<div class="topbar">Calma aí, os wallpapers já estão sendo enviados. Leia esta página, pois ela vai se autodestruir após você <span style="white-space:nowrap">sair <span class="seta" aria-hidden="true">↓</span></span></div>
+<div class="topbar">✓ Pagamento aprovado. Sua <span data-cr="comprou">coleção</span> já foi enviada para o seu e-mail.</div>
 
 <main class="wrap">
   <section class="hero topo">
     <img class="logo" src="../assets/logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">
-    <h1>Obrigado por <span class="serif">confiar</span> na gente</h1>
-    <p class="lead">Se você comprou, é porque confiou na VESPRO™ e curtiu as artes. Isso significa muito pra gente.</p>
+    <h1>Sua compra está <span class="serif">confirmada</span> ✓</h1>
+    <p class="lead">Você não precisa fazer mais nada: a sua coleção já está a caminho do seu e-mail. Se você comprou, é porque confiou na VESPRO™ e curtiu as artes. Isso significa muito pra gente.</p>
     <p class="comunidade"><b>+ de 500 clientes</b> já compraram com a gente, e você já faz parte dessa comunidade. Seja bem-vindo!</p>
   </section>
 
   <section class="intro">
     <img class="capa" src="../assets/acervo/capa-720.webp" alt="Acervo Completo VESPRO" width="720" height="720">
     <div class="intro-txt">
-      <h2 class="gancho so-normal">Espera, tem <span class="serif">mais uma coisa</span></h2>
-      <h2 class="gancho so-credito">Sua coleção de hoje <span class="serif">sai de graça</span></h2>
-      <p class="lead so-credito">Com o Acervo Completo você leva <b>todas as coleções da VESPRO™</b>, as exclusivas que ninguém mais tem e <b>acesso VIP a todas as que ainda vão sair</b>. E o que você pagou hoje na <b data-cr="comprou">Coleção Completa</b> vira desconto.</p>
-      <div class="credito so-credito" aria-label="Como fica o desconto">
-        <div class="cr-barra">
-          <div class="cr-pago" data-cr-flex="pagou"><small>Já pago</small><b>R$ <span data-cr="pagou">21,90</span></b></div>
-          <div class="cr-falta" data-cr-flex="preco"><small>Falta</small><b>R$ <span data-cr="preco">17,90</span></b></div>
-        </div>
-        <p class="cr-barra-leg">Acervo Completo inteiro: R$ <span data-cr="total">39,80</span></p>
-        <div class="cr-recibo">
-          <div class="cr-linha"><span>Acervo Completo</span><span>R$ <span data-cr="total">39,80</span></span></div>
-          <div class="cr-linha cr-desc"><span><i aria-hidden="true">✓</i> Você já pagou<small data-cr="comprou">Coleção Completa</small></span><span>- R$ <span data-cr="pagou">21,90</span></span></div>
-          <div class="cr-linha cr-total"><span>Você paga agora</span><span>R$ <span data-cr="preco">17,90</span></span></div>
-        </div>
+      <p class="convite">Um convite só para clientes · opcional</p>
+      <h2 class="gancho">Quer ter <span class="serif">todas</span> as coleções da VESPRO™?</h2>
+      <p class="lead so-credito">Com o Acervo Completo você leva <b>todas as coleções da VESPRO™</b>, as exclusivas que ninguém mais tem e <b>acesso VIP a todas as que ainda vão sair</b>. Como você acabou de comprar, paga preço de cliente.</p>
+      <div class="credito so-credito" aria-label="Preço de cliente">
+        <div class="cr-linha cr-cheio"><span>Acervo Completo</span><span><s>R$ <span data-cr="total">39,80</span></s></span></div>
+        <div class="cr-linha cr-total"><span>Preço de cliente</span><span>R$ <span data-cr="preco">17,90</span></span></div>
+        <p class="cr-nota"><i aria-hidden="true">✓</i> Pagamento único e separado. A sua <b data-cr="comprou">Coleção Completa</b> já está paga e garantida, aceitando ou não.</p>
       </div>
       <p class="lead so-normal">Você levou uma coleção. Por <b>R$ <span data-preco>32,90</span></b>, fica com <b>todas</b>: as que já saíram, as próximas e as artes que nem aparecem no site.</p>
       <div class="vip">
@@ -283,7 +281,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
           <li><b>Todas as próximas coleções</b> entram na sua pasta quando saírem, sem pagar nada a mais. Você recebe antes de todo mundo.</li>
         </ul>
       </div>
-      <a class="btn btn-topo so-credito" href="#oferta">QUERO TUDO + ACESSO VIP <span style="white-space:nowrap">POR R$ <span data-preco>17,90</span></span></a>
+      <a class="btn btn-topo so-credito" href="#oferta">SIM, QUERO TODAS AS COLEÇÕES <span style="white-space:nowrap">POR R$ <span data-preco>17,90</span></span></a>
       <div class="mural" aria-label="Algumas artes do Acervo Completo">
         <img src="../assets/acervo/polo-nuvem-400.webp" alt="" loading="lazy" width="400" height="225">
         <img src="../assets/acervo/relogio-9-5-400.webp" alt="" loading="lazy" width="400" height="223">
@@ -346,21 +344,25 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Celular, notebook, iPad e ultrawide</span></li>
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Guia para trocar o wallpaper automaticamente</span></li>
     </ul>
-    <p class="c-cred so-credito">Acervo R$ <span data-cr="total">39,80</span> <span class="menos">- R$ <span data-cr="pagou">21,90</span> que você já pagou</span></p>
     <p class="c-ancora">Cada coleção nova custa <b>R$ 12,90</b> no site. Com o acesso VIP, você <b>não paga mais nenhuma</b>.</p>
+    <p class="c-cred so-credito">Preço normal <s>R$ <span data-cr="total">39,80</span></s> <span class="menos">· para você, que já é cliente:</span></p>
     <p class="c-label">Pagamento único</p>
     <p class="de" data-de hidden>De <s>R$ <span data-precoantes></span></s></p>
     <div class="preco"><small>R$</small><span data-preco>32,90</span></div>
     <p class="c-conta so-normal">Dá menos de 17 centavos por wallpaper.</p>
-    <p class="c-conta so-credito">Menos que um lanche, por tudo que a VESPRO™ já fez e ainda vai fazer. O que você pagou hoje já está descontado.</p>
-    <div class="wiapy" id="wiapy_upsell_1"><a class="btn" data-reserva>QUERO TUDO + ACESSO VIP</a></div>
+    <p class="c-conta so-credito">Menos que um lanche, por tudo que a VESPRO™ já fez e ainda vai fazer.</p>
+    <div class="wiapy" id="wiapy_upsell_1"><a class="btn" data-reserva>SIM, QUERO TODAS AS COLEÇÕES</a></div>
     <p class="seguro">Compra segura · acesso liberado na hora</p>
     <p class="risco"><b>Risco zero:</b> 7 dias de garantia. Não gostou, devolvemos tudo.</p>
   </section>
 
   <div class="como">
+    <b>Preciso comprar isso para receber a minha coleção?</b>
+    <span>Não. A sua coleção já foi paga e enviada para o seu e-mail. O Acervo é um extra, só para quem quiser ter tudo.</span>
+  </div>
+  <div class="como">
     <b>Como dá pra ser tão barato?</b>
-    <span>Você já é cliente. A gente não precisa pagar anúncio pra te achar de novo, e essa economia vira desconto pra você. Esse preço só aparece agora, nesta página.</span>
+    <span>Você já é cliente. A gente não precisa pagar anúncio pra te achar de novo, e essa economia vira desconto pra você. Esse preço de cliente vale só nesta página.</span>
   </div>
   <p class="garantia">7 dias de garantia. Se baixar e sentir que não era o que imaginava, é só pedir o reembolso.</p>
 </main>
@@ -388,8 +390,8 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
     if(pronto && window.initWiapyUpsell){
       initWiapyUpsell({
         elementId:id, linkUrl:link,
-        linkText:"QUERO TUDO + ACESSO VIP", processingText:"Processando...",
-        refusalLinkUrl:u.recusar, refusalLinkText:"Não, quero ficar só com a minha coleção", refusalLinkColor:"#a6a6a6",
+        linkText:"SIM, QUERO TODAS AS COLEÇÕES", processingText:"Processando...",
+        refusalLinkUrl:u.recusar, refusalLinkText:"Não, obrigado. Quero ficar só com a minha coleção (ela já foi enviada)", refusalLinkColor:"#a6a6a6",
         styles:{backgroundColor:"#d9b878",hoverBackgroundColor:"#e6c890",color:"#0b0f15",fontSize:"16px",fontWeight:"800",
                 padding:"17px 16px",borderRadius:"12px",fontFamily:"Inter, system-ui, sans-serif",hoverTransform:"scale(1.02)"}
       });
