@@ -86,6 +86,18 @@ section{margin-top:56px}
 /* preço */
 .precobox{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 16px}
 .off{flex:none;width:86px;height:86px;border-radius:50%;background:var(--gold);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font-weight:800;line-height:1}
+/* ===== Natal (só enquanto a promoção vale): fita com laço, neve nas laterais, sem selo de OFF ===== */
+html:not(.promo) .natal{display:none!important}
+.promo .off,.promo .o2-off{display:none!important}
+.natal-neve{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.natal-neve i{position:absolute;border-radius:50%;background:#fff;filter:blur(.5px)}
+.natal-neve b{position:absolute;color:#f1d79c;font-weight:400;line-height:1;text-shadow:0 0 10px rgba(241,215,156,.75)}
+main.wrap{position:relative;z-index:1}
+.natal-fita{position:absolute;right:0;width:130px;height:130px;overflow:hidden;pointer-events:none;z-index:20}
+.natal-fita:before{content:"";position:absolute;width:230px;height:20px;top:40px;right:-62px;transform:rotate(45deg);background:linear-gradient(180deg,#f6e2b0,#d8b36a 45%,#a9823c 55%,#e9cf93);box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.natal-fita svg{position:absolute;top:18px;right:18px;width:70px;height:61px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.5))}
+@media (min-width:960px){.natal-fita{width:210px;height:210px}.natal-fita:before{width:360px;height:30px;top:64px;right:-96px}.natal-fita svg{top:28px;right:28px;width:110px;height:95px}}
+.promo .tag:before,.promo .tag:after{content:"✦";letter-spacing:0;margin:0 6px}
 .off b{font-size:31px;letter-spacing:-1px}.off span{font-size:13px;letter-spacing:1.5px;margin-top:2px}
 .val{text-align:left}
 .de{font-size:14px;color:#c3cad6;margin:0}.de s{text-decoration-color:var(--gold)}
@@ -318,7 +330,19 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
 </head>
 <body>
 
-<div class="topbar so-promo"><span data-promo-nome>Natal VESPRO</span>: <span data-off>61% OFF</span> no Acesso VIP · acaba em <b data-relogio-texto>--</b></div>
+<div class="topbar so-promo">✦ <span data-promo-nome>Natal VESPRO</span>: Acesso VIP por R$ <span data-preco>27,90</span> · acaba em <b data-relogio-texto>--</b></div>
+<div class="natal natal-neve" aria-hidden="true"></div>
+<div class="natal natal-fita" aria-hidden="true"><svg viewBox="0 0 150 130" aria-hidden="true"><defs><linearGradient id="natalg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e4b4"/><stop offset=".5" stop-color="#d4ae66"/><stop offset="1" stop-color="#9c7535"/></linearGradient></defs><path d="M75 62 C40 10 0 18 8 48 C14 72 50 70 75 62Z" fill="url(#natalg)"/><path d="M75 62 C110 10 150 18 142 48 C136 72 100 70 75 62Z" fill="url(#natalg)"/><path d="M70 66 L40 126 L56 118 L62 128 L78 70Z" fill="url(#natalg)"/><path d="M80 66 L110 126 L94 118 L88 128 L72 70Z" fill="url(#natalg)"/><ellipse cx="75" cy="63" rx="15" ry="13" fill="#e7c987" stroke="#9c7535" stroke-width="2"/></svg></div>
+<script>
+(function(){ // neve e brilhos só nas laterais (semente fixa) + fita logo abaixo da faixa do topo
+  var s=7,r=function(){return (s=(s*9301+49297)%233280)/233280;},lado=function(){return r()<.5?r()*7:93+r()*7;},h="";
+  for(var i=0;i<46;i++){var z=1.5+r()*3.5;h+='<i style="left:'+lado()+'%;top:'+(r()*100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.25+r()*.5)+'"></i>';}
+  for(var j=0;j<6;j++){h+='<b style="left:'+lado()+'%;top:'+(10+r()*85)+'%;font-size:'+(11+r()*12)+'px;opacity:'+(.5+r()*.4)+'">✦</b>';}
+  document.querySelector('.natal-neve').innerHTML=h;
+  function pos(){var t=document.querySelector('.topbar'),f=document.querySelector('.natal-fita');if(f)f.style.top=((t&&t.offsetParent!==null)?t.offsetHeight:0)+'px';}
+  pos(); addEventListener('resize',pos);
+})();
+</script>
 
 <main class="wrap">
 
@@ -407,7 +431,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
   
   <!-- OFERTA (modelo do card da landing principal) -->
   <section class="oferta2" id="oferta">
-    <span class="selo"><span class="so-promo"><span data-promo-nome>Natal VESPRO</span> · <span data-off>61% OFF</span></span><span class="sem-promo-so">Acesso VIP</span></span>
+    <span class="selo"><span class="so-promo">✦ <span data-promo-nome>Natal VESPRO</span> ✦</span><span class="sem-promo-so">Acesso VIP</span></span>
     <div class="o2-esq">
       <h3 class="o2-nome">Acesso VIP VESPRO™</h3>
       <p class="o2-sub">Tudo o que a gente já pintou e tudo o que ainda vai pintar.</p>
@@ -472,7 +496,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
 
 <div class="fixa" id="fixa">
   <div class="fixa-in">
-    <p><span class="so-promo"><span data-off>61% OFF</span> · acaba em <span data-relogio-texto>--</span></span><span class="sem-promo-so">Acesso VIP · pagamento único</span><b>R$ <span data-preco>27,90</span></b></p>
+    <p><span class="so-promo"><span data-promo-nome>Natal VESPRO</span> · acaba em <span data-relogio-texto>--</span></span><span class="sem-promo-so">Acesso VIP · pagamento único</span><b>R$ <span data-preco>27,90</span></b></p>
     <a class="btn" data-checkout data-local="barra" href="https://pay.wiapy.com/iTRVTC0ukQ3V">QUERO O VIP</a>
   </div>
 </div>

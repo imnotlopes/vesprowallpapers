@@ -222,7 +222,7 @@ BONUS = '''
 OFERTA_CARTA = f'''
   <!-- OFERTA (modelo do card da landing principal) -->
   <section class="oferta2" id="oferta">
-    <span class="selo"><span class="so-promo"><span data-promo-nome>Natal VESPRO</span> · <span data-off>61% OFF</span></span><span class="sem-promo-so">Acesso VIP</span></span>
+    <span class="selo"><span class="so-promo">✦ <span data-promo-nome>Natal VESPRO</span> ✦</span><span class="sem-promo-so">Acesso VIP</span></span>
     <div class="o2-esq">
       <h3 class="o2-nome">Acesso VIP VESPRO™</h3>
       <p class="o2-sub">Tudo o que a gente já pintou e tudo o que ainda vai pintar.</p>
