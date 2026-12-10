@@ -25,10 +25,10 @@ conta = bloco('<!-- 3. A CONTA -->', '<!-- 4. POR QUE VIP -->')
 
 LOGO = '<img class="logo" src="../assets/logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">'
 PRECO = '''<div class="precobox">
-      <div class="off so-promo"><b data-off-num>65%</b><span>OFF</span></div>
+      <div class="off so-promo"><b data-off-num>61%</b><span>OFF</span></div>
       <div class="val">
         <p class="de">de <s>R$ <span data-separado>72,50</span></s> comprando separado</p>
-        <p class="preco"><small>R$</small><span data-preco>24,90</span></p>
+        <p class="preco"><small>R$</small><span data-preco>27,90</span></p>
         <p class="unico">pagamento único · Pix ou cartão</p>
       </div>
     </div>'''
@@ -222,7 +222,7 @@ BONUS = '''
 OFERTA_CARTA = f'''
   <!-- OFERTA (modelo do card da landing principal) -->
   <section class="oferta2" id="oferta">
-    <span class="selo"><span class="so-promo"><span data-promo-nome>Black Friday</span> · <span data-off>65% OFF</span></span><span class="sem-promo-so">Acesso VIP</span></span>
+    <span class="selo"><span class="so-promo"><span data-promo-nome>Natal VESPRO</span> · <span data-off>61% OFF</span></span><span class="sem-promo-so">Acesso VIP</span></span>
     <div class="o2-esq">
       <h3 class="o2-nome">Acesso VIP VESPRO™</h3>
       <p class="o2-sub">Tudo o que a gente já pintou e tudo o que ainda vai pintar.</p>
@@ -249,10 +249,10 @@ OFERTA_CARTA = f'''
     <div class="o2-dir">
       <p class="o2-label">Pagamento único</p>
       <div class="o2-preco-linha">
-        <div class="o2-off so-promo"><b data-off-num>65%</b><span>OFF</span></div>
+        <div class="o2-off so-promo"><b data-off-num>61%</b><span>OFF</span></div>
         <div style="text-align:center">
           <p class="o2-de">de <s>R$ <span data-separado>72,50</span></s> comprando separado</p>
-          <p class="o2-preco"><small>R$</small><span data-preco>24,90</span></p>
+          <p class="o2-preco"><small>R$</small><span data-preco>27,90</span></p>
         </div>
       </div>
       <p class="o2-conta">Dá menos de 5 centavos por pintura.</p>
@@ -264,7 +264,7 @@ OFERTA_CARTA = f'''
       <a class="btn" data-checkout data-local="oferta" href="https://pay.wiapy.com/iTRVTC0ukQ3V">QUERO MEU ACESSO VIP</a>
       <p class="seguro">Compra segura · acesso liberado na hora</p>
       <p class="risco"><b>Risco zero:</b> 7 dias de garantia. Não gostou, a gente devolve.</p>
-      <p class="o2-escassez so-promo">Fecha <span data-fim>segunda, 30/11, às 23h59</span>.<br>Quem conhece a VESPRO™ sabe: <b>a gente não faz escassez falsa.</b></p>
+      <p class="o2-escassez so-promo">Fecha <span data-fim>sexta, 25/12, às 23h59</span>.<br>Quem conhece a VESPRO™ sabe: <b>quando a gente diz que acaba, acaba.</b></p>
     </div>
   </section>
 '''
@@ -273,7 +273,7 @@ CARTA = f'''
   <!-- TOPO -->
   <div class="hero carta-topo">
     {LOGO}
-    <p class="tag so-promo" data-promo-nome>Black Friday</p>
+    <p class="tag so-promo" data-promo-nome>Natal VESPRO</p>
     <h1>Opa, você já viu alguns anúncios e sabemos que <span class="serif">curtiu também.</span></h1>
     <p class="seliga">Então se liga <span class="desce" aria-hidden="true">↓</span></p>
     <a class="btn ghost" href="#oferta">Pular direto para a oferta ↓</a>
@@ -293,7 +293,7 @@ CARTA = f'''
       <li>Leva as <b>200+ exclusivas</b>, que ninguém vê fora dali.</li>
       <li>E toda <b>coleção nova que sair</b> aparece na sua área sozinha. Você não compra de novo.</li>
     </ul>
-    <p>Se você comprasse tudo separado, daria R$ <span data-separado>72,50</span>. <span class="so-promo">Até <span data-fim>segunda, 30/11, às 23h59</span>, o VIP sai por <b>R$ <span data-preco>24,90</span></b>, pagamento único. Depois volta para R$ <span data-normal>37,90</span>.</span><span class="sem-promo-so">No VIP sai por <b>R$ <span data-preco>37,90</span></b>, pagamento único.</span></p>
+    <p>Se você comprasse tudo separado, daria R$ <span data-separado>72,50</span>. <span class="so-promo">Até <span data-fim>sexta, 25/12, às 23h59</span>, o VIP sai por <b>R$ <span data-preco>27,90</span></b>, pagamento único. Depois volta para R$ <span data-normal>37,90</span>.</span><span class="sem-promo-so">No VIP sai por <b>R$ <span data-preco>37,90</span></b>, pagamento único.</span></p>
     <p>Por que tão barato? Porque você já conhece a gente. Não precisamos gastar com anúncio para te apresentar a marca de novo, e essa economia vira desconto.</p>
     <p>Se você já comprou antes, é só usar o mesmo e-mail. O que você tem continua lá, do jeito que está. O VIP só abre o resto.</p>
     <p>E se não gostar, são 7 dias de garantia. A gente devolve.</p>
@@ -311,12 +311,12 @@ DIRETA = f'''
   <!-- TOPO -->
   <div class="hero curta">
     {LOGO}
-    <p class="tag so-promo" data-promo-nome>Black Friday</p>
+    <p class="tag so-promo" data-promo-nome>Natal VESPRO</p>
     <p class="kicker">Para quem já conhece a VESPRO™</p>
     <h1>Você já viu um pedaço. <span class="serif">Leva tudo.</span></h1>
     {PRECO}
     <a class="btn" data-checkout data-local="topo" href="https://pay.wiapy.com/iTRVTC0ukQ3V">QUERO O ACESSO VIP</a>
-    <p class="seguro"><span class="so-promo">Só até <b data-fim>segunda, 30/11, às 23h59</b> · </span>acesso na hora · 7 dias de garantia</p>
+    <p class="seguro"><span class="so-promo">Só até <b data-fim>sexta, 25/12, às 23h59</b> · </span>acesso na hora · 7 dias de garantia</p>
     <div class="mini-grade" aria-hidden="true">
       <div><img src="../assets/acervo/polo-nuvem-400.webp" alt="" width="400" height="225"><span>Signature<i>150</i></span></div>
       <div><img src="../assets/membros/shadows-1.webp" alt="" width="400" height="225"><span>Shadows<i>200+</i></span></div>
