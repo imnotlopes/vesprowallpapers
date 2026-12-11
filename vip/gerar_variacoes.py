@@ -170,7 +170,7 @@ def faixa(imgs, dur=40, volta=False, trancada=False):
     cls = 'faixa' + (' volta' if volta else '') + (' trancada' if trancada else '')
     return f'<div class="{cls}" style="--dur:{dur}s" aria-hidden="true"><div class="faixa-trilho">{rep}{rep}</div></div>'
 
-D = lambda ns: [f'desktop/400/{n}.webp?v=wm2' for n in ns]
+D = lambda ns: [f'desktop/400/{n}.webp?v={"wm4" if n in ("08","12","32") else "wm2"}' for n in ns]
 F = lambda ns: [f'filmes/desktop/400/{n}.webp?v=wm2' for n in ns]
 CADEADO = ('<svg viewBox="0 0 50 58" fill="none" aria-hidden="true"><rect x="3" y="24" width="44" height="31" rx="7" fill="#d9b878"/>'
            '<path d="M12 24v-8a13 13 0 0 1 26 0v8" stroke="#d9b878" stroke-width="6"/><circle cx="25" cy="38" r="4.5" fill="#0a1020"/></svg>')
@@ -183,7 +183,7 @@ COLECOES = f'''
 
     <div class="colecao">
       <div class="colecao-topo"><h3>Signature <span class="serif">Collection</span></h3><span>150 PINTURAS</span></div>
-      {faixa(D(['05','07','08','09','10','29','30','31','41','43','44','49']), 46)}
+      {faixa(D(['05','07','08','09','10','29','30','12','41','43','44','49']), 46)}
     </div>
     <div class="colecao">
       <div class="colecao-topo"><h3>Shadows</h3><span>200+ PINTURAS</span></div>
