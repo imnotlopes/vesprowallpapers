@@ -43,6 +43,17 @@ window.VESPRO_CONFIG = {
   fbq('track', 'ViewContent', {content_name: 'Coleção de wallpapers', content_type: 'product', currency: 'BRL', value: 12.90});
 })();
 </script>
+<!-- Tag do Google: Analytics (propriedade VESPRO BR) + Google Ads (conta Lopes).
+     A compra NÃO é registrada aqui: sai do checkout da Wiapy (Integrações > Google Ads, conversão "Compra VESPRO (Wiapy)").
+     O gclid do anúncio já vai para o checkout pelo repasse de UTMs mais abaixo. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTQ7W12HN7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FTQ7W12HN7');
+gtag('config', 'AW-17611662533');
+</script>
 <script>
 /* Pixel do TikTok: visita e ViewContent aqui; o clique no checkout vira ClickButton (mais abaixo).
    InitiateCheckout e a compra saem do próprio checkout da Wiapy (Integrações > TikTok Ads), para não duplicar. */
