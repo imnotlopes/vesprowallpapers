@@ -29,13 +29,13 @@ Object.assign(window.MEMBROS, {
         moeda: "US$", decimal: ".", codigoMoeda: "USD",
         precoColecaoSite: "9.90",
         ofertas: {
-          upgrade_signature: { preco: "9.90",  de: "19.90", link: "https://checkout.kashpay.com/checkout/checkout-1795796504190" }, // Complete Collection · Member Offer
-          shadows:           { preco: "9.90",  link: "https://checkout.kashpay.com/checkout/checkout-1795796236703" },
-          sporting:          { preco: "9.90",  link: "https://checkout.kashpay.com/checkout/checkout-1795796333214" },
-          shadows_sporting:  { preco: "14.90", de: "19.80", link: "https://checkout.kashpay.com/checkout/checkout-1795796611675" },
-          movies:            { preco: "9.90",  link: "https://checkout.kashpay.com/checkout/checkout-1795796416956" },
-          signature:         { preco: "9.90",  de: "19.90", link: "https://checkout.kashpay.com/checkout/checkout-1795796504190" }, // mesmo checkout do upgrade
-          acervo:            { preco: "37.90", link: "https://checkout.kashpay.com/checkout/checkout-1795796038484" }  // Complete Archive · VIP Member Access
+          upgrade_signature: { preco: "9.90",  de: "19.90", link: "https://checkout.kashpay.com.br/checkout/checkout-1795796504190" }, // Complete Collection · Member Offer
+          shadows:           { preco: "9.90",  link: "https://checkout.kashpay.com.br/checkout/checkout-1795796236703" },
+          sporting:          { preco: "9.90",  link: "https://checkout.kashpay.com.br/checkout/checkout-1795796333214" },
+          shadows_sporting:  { preco: "14.90", de: "19.80", link: "https://checkout.kashpay.com.br/checkout/checkout-1795796611675" },
+          movies:            { preco: "9.90",  link: "https://checkout.kashpay.com.br/checkout/checkout-1795796416956" },
+          signature:         { preco: "9.90",  de: "19.90", link: "https://checkout.kashpay.com.br/checkout/checkout-1795796504190" }, // mesmo checkout do upgrade
+          acervo:            { preco: "37.90", link: "https://checkout.kashpay.com.br/checkout/checkout-1795796038484" }  // Complete Archive · VIP Member Access
         }
       }
     },
