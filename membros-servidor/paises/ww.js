@@ -13,6 +13,13 @@ Object.assign(window.MEMBROS, {
   idiomas: ["en", "es", "pt"],
   api: "/api/membros-entrar",
 
+  // sem WhatsApp no mundo (pedido em 15/12/2026): só o e-mail de suporte e o Instagram
+  suporte: {
+    email: "support@vesprowallpapers.com",
+    whatsapp: "",
+    instagram: "vesprowallpapers.co"
+  },
+
   metaPixelId: "",         // a decidir (pixel da marca ou o da África)
   clarityId: "",
 

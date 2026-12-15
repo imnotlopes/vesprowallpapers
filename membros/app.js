@@ -127,7 +127,20 @@
     var o = (loja().ofertas || {})[of];
     if (o && /^https:\/\//.test(o.link || "")) return o.link;
     var msg = t("whats_msg", { oferta: nomeOferta(of) });
-    return "https://wa.me/" + C.suporte.whatsapp + "?text=" + encodeURIComponent(msg);
+    if (C.suporte.whatsapp) return "https://wa.me/" + C.suporte.whatsapp + "?text=" + encodeURIComponent(msg);
+    return "mailto:" + C.suporte.email + "?subject=" + encodeURIComponent("VESPRO") + "&body=" + encodeURIComponent(msg);
+  }
+  // suporte: WhatsApp onde houver número (Brasil); sem número (worldwide), e-mail e Instagram
+  function linkAjuda() {
+    return C.suporte.whatsapp ? "https://wa.me/" + C.suporte.whatsapp : "mailto:" + C.suporte.email;
+  }
+  function ajudaHtml() {
+    if (C.suporte.whatsapp) return '<a href="https://wa.me/' + C.suporte.whatsapp + '" target="_blank" rel="noopener">' + esc(t("whats")) + "</a>";
+    return '<a href="mailto:' + esc(C.suporte.email) + '">' + esc(t("email_suporte")) + "</a>";
+  }
+  function instaHtml() {
+    var ig = C.suporte.instagram;
+    return ig ? '<a href="https://www.instagram.com/' + esc(ig) + '/" target="_blank" rel="noopener">' + esc(t("insta")) + " @" + esc(ig) + "</a>" : "";
   }
   function somaQueFalta() {
     var lj = loja(), s = 0, ok = false;
@@ -289,13 +302,14 @@
     return '<nav class="abas-baixo" aria-label="VESPRO">' +
       '<a href="#/"' + (r.u === "wallpapers" ? ' aria-current="page"' : "") + ">" + ICONES.grade + "<span>" + esc(t("tab_wallpapers")) + "</span></a>" +
       '<a href="#/movies"' + (r.u === "movies" ? ' aria-current="page"' : "") + ">" + ICONES.filme + "<span>" + esc(t("tab_movies")) + (movTem ? "" : " " + ICONES.cadeado) + "</span></a>" +
-      '<a href="https://wa.me/' + C.suporte.whatsapp + '" target="_blank" rel="noopener">' + ICONES.ajuda + "<span>" + esc(t("ajuda_curto")) + "</span></a>" +
+      '<a href="' + linkAjuda() + '"' + (C.suporte.whatsapp ? ' target="_blank" rel="noopener"' : "") + ">" + ICONES.ajuda + "<span>" + esc(t("ajuda_curto")) + "</span></a>" +
       "</nav>";
   }
 
   function rodape() {
-    return "<footer><p>" + esc(t("ajuda")) + ' <a href="mailto:' + esc(C.suporte.email) + '">' + esc(C.suporte.email) + "</a> · " +
-      '<a href="https://wa.me/' + C.suporte.whatsapp + '" target="_blank" rel="noopener">' + esc(t("whats")) + "</a></p><p>" + esc(t("rodape")) + "</p></footer>";
+    var extra = [C.suporte.whatsapp ? ajudaHtml() : "", instaHtml()].filter(Boolean).join(" · ");
+    return "<footer><p>" + esc(t("ajuda")) + ' <a href="mailto:' + esc(C.suporte.email) + '">' + esc(C.suporte.email) + "</a>" +
+      (extra ? " · " + extra : "") + "</p><p>" + esc(t("rodape")) + "</p></footer>";
   }
 
   function telaWallpapers() {
@@ -443,7 +457,7 @@
           render(); return;
         }
         gravar(CHAVE_EMAIL, null);
-        if (x.status === 404) st.erro = esc(t("erro_nao_achou")) + ' <a href="https://wa.me/' + C.suporte.whatsapp + '" target="_blank" rel="noopener">' + esc(t("whats")) + "</a>";
+        if (x.status === 404) st.erro = esc(t("erro_nao_achou")) + " " + ajudaHtml();
         else if (x.status === 429) st.erro = esc(t("erro_muitas"));
         else st.erro = esc(t("erro_carregar"));
         render();
