@@ -85,7 +85,7 @@ window.MEMBROS = {
 
   /* Próxima coleção (estratégia "lançamento"). ativa:false = não aparece. */
   // 17/12/2026: nova coleção entra em 05/01/2027 (contador na aba Wallpapers; some sozinho um dia depois)
-  proxima: { ativa: true, nome: "", quando: "2027-01-05T00:00:00-03:00", data: "", capa: "" },
+  proxima: { ativa: true, nome: "", quando: "2027-01-05T00:00:00-03:00", data: "", capa: "membros/limpas/proxima-capa.webp" },
 
   /* ---------- Ofertas dentro da área (upsell para quem já é cliente) ----------
      Moeda e checkouts deste país (Brasil: reais, Wiapy).
