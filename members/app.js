@@ -249,6 +249,12 @@
       "<div><b>" + esc(t("proxima_selo")) + ": " + esc(p.nome) + (p.data ? " · " + esc(p.data) : "") + "</b><span>" +
       esc(st.dados.acervo ? t("proxima_vip") : t("proxima_nao_vip")) + "</span></div></div>";
   }
+  // quem já tem a Movies: atalho na aba Wallpapers (a Movies fica numa aba separada e tem cliente que não acha)
+  function ponteMoviesTem() {
+    var c = C.colecoes.movies;
+    return '<a class="ponte tem" href="#/movies">' + img(c.capa, "") +
+      "<div><b>" + semHtml(t("movies_tem_t")) + "</b><span>" + esc(t("movies_tem_d")) + "</span></div></a>";
+  }
   function ponte(paraMovies) {
     var c = paraMovies ? C.colecoes.movies : C.colecoes.signature;
     var of = paraMovies ? "movies" : "signature", tx = L().ofertas[of];
@@ -327,9 +333,10 @@
       '<div class="grade">' + trancadas.map(cardColecao).join("") + "</div>" : "";
     var ofA = !st.dados.acervo ? cardOferta("acervo", { selo: of === "acervo" ? t("prox_selo") : t("vip_selo") }) : "";
     var prox = proximaHtml(), pt = !tem("movies") ? ponte(true) : "";
+    var mt = tem("movies") ? ponteMoviesTem() : "";
     // computador: coleções à esquerda, ofertas (ou o selo VIP) à direita
-    if (largo()) return ola + painel(blocoMinhas + blocoTrancadas + pt, vip + ofP + ofA + prox);
-    return ola + vip + blocoMinhas + ofP + blocoTrancadas + ofA + prox + pt;
+    if (largo()) return ola + painel(blocoMinhas + mt + blocoTrancadas + pt, vip + ofP + ofA + prox);
+    return ola + vip + blocoMinhas + mt + ofP + blocoTrancadas + ofA + prox + pt;
   }
 
   function telaMovies() {
