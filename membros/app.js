@@ -243,12 +243,28 @@
   function vipHtml() {
     return '<div class="vip"><span class="estrela" aria-hidden="true">✦</span><div><b>' + esc(t("vip_titulo")) + "</b><span>" + esc(t("vip_texto")) + "</span></div></div>";
   }
-  function proximaHtml() {
-    var p = C.proxima; if (!p || !p.ativa || !p.nome) return "";
-    return '<div class="ponte" style="cursor:default">' + (p.capa ? img(p.capa, "") : "<span></span>") +
-      "<div><b>" + esc(t("proxima_selo")) + ": " + esc(p.nome) + (p.data ? " · " + esc(p.data) : "") + "</b><span>" +
-      esc(st.dados.acervo ? t("proxima_vip") : t("proxima_nao_vip")) + "</span></div></div>";
+  // próxima coleção com contador regressivo (config proxima.quando = data e hora de chegada, ISO com fuso)
+  var LOCALE = { pt: "pt-BR", en: "en-GB", es: "es-ES" };
+  function contadorHtml(ate) {
+    var s = Math.max(0, Math.floor((ate - Date.now()) / 1000));
+    if (!s) return "<em>" + esc(t("proxima_chegou")) + "</em>";
+    var u = t("contador_un"), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+    return v.map(function (n, i) { return "<i><b>" + (n < 10 ? "0" : "") + n + "</b>" + esc(u[i]) + "</i>"; }).join("");
   }
+  function proximaHtml() {
+    var p = C.proxima; if (!p || !p.ativa) return "";
+    var ate = p.quando ? Date.parse(p.quando) : NaN, tem_ = !isNaN(ate);
+    if (tem_ && Date.now() > ate + 86400000) return ""; // um dia depois da chegada o aviso some sozinho
+    var quando = tem_ ? new Date(ate).toLocaleDateString(LOCALE[st.lang] || "pt-BR", { day: "2-digit", month: "long", timeZone: "America/Sao_Paulo" }) : p.data;
+    return '<div class="ponte proxima">' + (p.capa ? img(p.capa, "") : '<span class="prox-ico" aria-hidden="true">✦</span>') +
+      "<div><b>" + esc(t("proxima_selo")) + ": " + esc(p.nome || t("proxima_nome")) + (quando ? " · " + esc(quando) : "") + "</b>" +
+      (tem_ ? '<span class="contador" data-ate="' + ate + '">' + contadorHtml(ate) + "</span>" : "") +
+      "<span>" + esc(st.dados.acervo ? t("proxima_vip") : t("proxima_nao_vip")) + "</span></div></div>";
+  }
+  setInterval(function () {
+    var l = document.querySelectorAll(".contador[data-ate]");
+    for (var i = 0; i < l.length; i++) l[i].innerHTML = contadorHtml(+l[i].getAttribute("data-ate"));
+  }, 1000);
   // quem já tem a Movies: atalho na aba Wallpapers (a Movies fica numa aba separada e tem cliente que não acha)
   function ponteMoviesTem() {
     var c = C.colecoes.movies;
@@ -335,8 +351,8 @@
     var prox = proximaHtml(), pt = !tem("movies") ? ponte(true) : "";
     var mt = tem("movies") ? ponteMoviesTem() : "";
     // computador: coleções à esquerda, ofertas (ou o selo VIP) à direita
-    if (largo()) return ola + painel(blocoMinhas + mt + blocoTrancadas + pt, vip + ofP + ofA + prox);
-    return ola + vip + blocoMinhas + mt + ofP + blocoTrancadas + ofA + prox + pt;
+    if (largo()) return ola + painel(blocoMinhas + mt + prox + blocoTrancadas + pt, vip + ofP + ofA);
+    return ola + vip + blocoMinhas + mt + prox + ofP + blocoTrancadas + ofA + pt;
   }
 
   function telaMovies() {

@@ -83,6 +83,9 @@ window.TEXTOS = {
       { t: "Mac", p: "Clique com o botão direito na imagem e escolha \"Definir imagem da mesa\"." }
     ],
     guia: { t: "Guia: wallpaper novo todo dia", d: "PDF · configure uma vez e o aparelho troca sozinho" },
+    proxima_nome: "nova coleção VESPRO™",
+    proxima_chegou: "Chega hoje",
+    contador_un: ["dias", "h", "min", "s"],
     proxima_selo: "Em breve",
     proxima_vip: "Você é VIP: ela entra aqui sem custo.",
     proxima_nao_vip: "Com o Acesso VIP, ela entra aqui sem custo e em primeira mão.",
@@ -179,6 +182,9 @@ window.TEXTOS = {
       { t: "Windows", p: "Right click the image and choose \"Set as desktop background\"." },
       { t: "Mac", p: "Right click the image and choose \"Set Desktop Picture\"." }
     ],
+    proxima_nome: "new VESPRO™ collection",
+    proxima_chegou: "Arriving today",
+    contador_un: ["days", "h", "min", "s"],
     proxima_selo: "Coming soon",
     proxima_vip: "You are VIP: it lands here at no cost.",
     proxima_nao_vip: "With the Complete Archive, it lands here at no cost.",
@@ -275,6 +281,9 @@ window.TEXTOS = {
       { t: "Windows", p: "Haz clic derecho en la imagen y elige \"Establecer como fondo de escritorio\"." },
       { t: "Mac", p: "Haz clic derecho en la imagen y elige \"Establecer imagen de escritorio\"." }
     ],
+    proxima_nome: "nueva colección VESPRO™",
+    proxima_chegou: "Llega hoy",
+    contador_un: ["días", "h", "min", "s"],
     proxima_selo: "Muy pronto",
     proxima_vip: "Eres VIP: llega aquí sin costo.",
     proxima_nao_vip: "Con el Acervo Completo, llega aquí sin costo.",
