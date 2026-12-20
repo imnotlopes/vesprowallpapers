@@ -291,7 +291,7 @@ body{-webkit-touch-callout:none}
 #natal-capa .n-luz{left:6%;width:88%;top:auto;bottom:38%;height:130vh;opacity:0;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,222,150,.95),rgba(255,196,96,.42) 26%,rgba(255,180,80,.1) 60%,transparent),radial-gradient(ellipse 60% 30% at 50% 100%,rgba(255,244,210,.95),transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
 #natal-capa .n-clarao{height:100%;opacity:0;background:radial-gradient(circle at 50% 52%,rgba(255,238,196,.95),rgba(255,200,104,.5) 30%,rgba(255,190,90,.12) 70%)}
 </style>
-<script defer src="assets/natal/natal.js?v=1"></script>
+<script defer src="assets/natal/natal.js?v=2"></script>
 <script defer src="assets/natal/carta.js?v=1"></script>
 </head>
 <body>
@@ -303,7 +303,10 @@ body{-webkit-touch-callout:none}
   document.body.insertAdjacentHTML('afterbegin','<div id="natal-capa" aria-hidden="true"><div class="n-env"><span>'+i('env-tras')+'<i class="n-luz"></i>'+i('env-aberta','n-aberta')+'</span><span>'+i('env-frente')+i('env-aba','n-aba')+'<i class="n-selo">'+i('lacre')+i('lacre')+'</i></span></div><i class="n-clarao"></i></div>');
   var c=document.getElementById('natal-capa');
   n.tira=function(ms){ if(n.saiu) return; n.saiu=true; c.style.pointerEvents='none'; c.style.transition='opacity '+ms+'ms ease-out'; c.style.opacity=0; setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },ms+60); };
-  setTimeout(function(){ if(!n.comecou) n.tira(260); },1800);
+  // desiste só depois de um respiro: se o aparelho travou, as peças podem ter chegado e ele ainda não avisou
+  var limite=function(ms,ok){ setTimeout(function(){ if(!ok()) setTimeout(function(){ if(!ok()) n.tira(260); },250); },ms); };
+  limite(1800,function(){ return n.comecou||n.tem; });   // as peças não chegaram
+  limite(3200,function(){ return n.comecou; });          // chegaram, mas o aparelho não terminou de desenhar a página
   setTimeout(function(){ n.tira(260); },5500);
 })();
 </script>

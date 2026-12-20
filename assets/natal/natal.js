@@ -107,6 +107,7 @@
     };
     // só começa com todas as peças baixadas e prontas para desenhar, senão a queda do envelope se perde
     N.pecas(capa).then(function(){
+      N.tem=true;
       h.classList.add('natal-pronta');   // o envelope é desenhado uma vez, invisível, antes de cair
       var n=0; (function espera(){ if(++n>4) roda(); else requestAnimationFrame(espera); })();
     },function(){ mostra(true); });
