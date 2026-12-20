@@ -16,15 +16,17 @@
 <meta name="theme-color" content="#060a10">
 
 <!-- ===================== CONFIGURAÇÃO =====================
-     Presente secreto de Natal: remarketing do Acesso VIP (só quem já conhece a marca). Só mexa aqui.
+     Presente secreto de Natal, página dos COMPRADORES: R$ 19,90.
+     ARQUIVO GERADO por carta/gerar_compradores.py a partir de /carta/ (engajados, R$ 27,90). Não edite aqui.
      Anúncio -> esta página (carta + código) -> checkout do Acesso VIP de preço cheio, onde a pessoa cola o código.
      Depois de "fim" a página mostra sozinha "Esta carta já fechou". O cupom na Wiapy precisa ser tirado à mão no mesmo horário.
      Teste no computador: /presente/?teste=fechada mostra a carta fechada (só funciona em localhost). -->
 <script>
 window.PRESENTE = {
-  codigo: "NOELVESPRO",
-  cheio: "37,90", preco: "27,90",
+  codigo: "NOELDECASA",
+  cheio: "37,90", preco: "19,90",
   checkout: "https://pay.wiapy.com/iTRVTC0ukQ3V",
+  nome: "Acesso VIP VESPRO (Presente Compradores)", funil: "presente-compradores",
   depois: "../vip/",
   fim: "2026-12-27T23:59:59-03:00",
   metaPixelId: "1781303226340709",
@@ -40,12 +42,12 @@ window.PRESENTE = {
   var id=PRESENTE.metaPixelId; if(!id||PRESENTE.local) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init',id); fbq('track','PageView');
-  if(!PRESENTE.acabou) fbq('track','ViewContent',{content_name:'Acesso VIP VESPRO (Presente)',currency:'BRL',value:parseFloat(PRESENTE.preco.replace(',','.'))});
+  if(!PRESENTE.acabou) fbq('track','ViewContent',{content_name:PRESENTE.nome,currency:'BRL',value:parseFloat(PRESENTE.preco.replace(',','.'))});
 })();
 (function(){
   var c=PRESENTE.clarityId; if(!c||PRESENTE.local) return;
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",c);
-  clarity('set','funil','presente-natal');
+  clarity('set','funil',PRESENTE.funil);
 })();
 </script>
 
@@ -194,12 +196,12 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
   <!-- A CARTA -->
   <div class="palco vivo" id="palco">
     <div class="folha" id="folha" tabindex="-1"><div><div class="papel">
-      <h2 class="serif">A gente já se conhece.</h2>
-      <p>Você já viu nossas pinturas passarem por aí. Talvez até tenha uma na sua tela agora.</p>
-      <p>Por isso esta carta chegou até você, e não está na nossa página de vendas. O presente é este código:</p>
-      <div class="codigo"><b data-codigo>NOELVESPRO</b><button class="copiar" type="button" data-copiar>Copiar código</button></div>
-      <p>Ele tira R$ 10 do Acesso VIP, que tem todas as nossas coleções.</p>
-      <div class="valores"><s>R$ <span data-cheio>37,90</span></s><b>R$ <span data-preco id="valor">27,90</span></b></div>
+      <h2 class="serif">Agora é a nossa vez.</h2>
+      <p>Você já comprou com a gente. Neste Natal, quem dá o presente é a VESPRO™.</p>
+      <p>Este código é só para quem já é cliente, e não está na nossa página de vendas:</p>
+      <div class="codigo"><b data-codigo>NOELDECASA</b><button class="copiar" type="button" data-copiar>Copiar código</button></div>
+      <p>Ele tira R$ 18 do Acesso VIP, que abre todas as coleções que faltam na sua área.</p>
+      <div class="valores"><s>R$ <span data-cheio>37,90</span></s><b>R$ <span data-preco id="valor">19,90</span></b></div>
       <p class="peq">Pagamento único, no Pix ou no cartão.</p>
       <a class="btn passa" data-checkout data-local="carta" href="https://pay.wiapy.com/iTRVTC0ukQ3V">Usar meu presente</a>
       <p class="prazo">O código vale até domingo, 27/12, às 23h59.</p>
@@ -230,8 +232,8 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       <h2>Como <span class="serif">usar</span></h2>
       <ol class="passos">
         <li><b>Copie o código</b>É só tocar em "Copiar código".</li>
-        <li><b>Cole no checkout</b>No campo "Cupom de desconto", e toque em "Aplicar". O total tem que mudar para R$ <span data-preco>27,90</span>.</li>
-        <li><b>Pague e entre</b>Na área de membros, com o mesmo <span class="junto">e-mail</span> da compra.</li>
+        <li><b>Cole no checkout</b>No campo "Cupom de desconto", e toque em "Aplicar". O total tem que mudar para R$ <span data-preco>19,90</span>.</li>
+        <li><b>Pague e entre</b>Use o mesmo <span class="junto">e-mail</span> da sua outra compra. Assim fica tudo na mesma área.</li>
       </ol>
     </section>
 
@@ -239,7 +241,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
     <section>
       <h2>Dúvidas</h2>
       <div class="caixa">
-        <details><summary>Já tenho uma coleção. Vale para mim?</summary><p>Vale. O que você já tem continua seu, e o VIP abre o resto.</p></details>
+        <details><summary>Vou pagar de novo pelo que já tenho?</summary><p>Não. O que você já tem continua seu. O VIP abre o resto e as próximas coleções.</p></details>
         <details><summary>É assinatura?</summary><p>Não. Você paga uma vez e é seu para sempre.</p></details>
         <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu, a gente devolve.</p></details>
         <details><summary>Esqueci de colar o código. E agora?</summary><p>Confira o total antes de pagar. Se aparecer R$ <span data-cheio>37,90</span>, o código não entrou.</p></details>
@@ -301,7 +303,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       a.href=com(c.checkout);
       a.addEventListener('click',function(){
         copiar();
-        if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:num(c.preco),currency:'BRL',content_name:'Acesso VIP VESPRO (Presente)'});
+        if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:num(c.preco),currency:'BRL',content_name:c.nome});
         if(window.clarity) clarity('event','clique_checkout_'+a.getAttribute('data-local'));
       });
     });
@@ -359,7 +361,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
     var brilho=function(y,forte,ms){ var l=$('#clarao'); l.style.setProperty('--cy',y+'px'); mexe(l,[{opacity:0},{opacity:forte,offset:.18},{opacity:0}],ms,0,'ease-out'); };
 
     // a carta aberta de uma vez (volta do checkout, aparelho antigo ou movimento reduzido)
-    var pronta=function(){ h.classList.remove('espera'); h.classList.add('entrou','abriu'); env.disabled=true; try{ sessionStorage.setItem('carta','1'); }catch(e){} observa(); };
+    var pronta=function(){ h.classList.remove('espera'); h.classList.add('entrou','abriu'); env.disabled=true; try{ sessionStorage.setItem(c.funil,'1'); }catch(e){} observa(); };
 
     // seções de baixo sobem quando aparecem na tela
     var observa=function(){
@@ -439,7 +441,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
 
     env.addEventListener('click',abrir); botao.addEventListener('click',abrir);
     // quem volta do checkout encontra a carta já aberta
-    var ja=false; try{ ja=sessionStorage.getItem('carta')==='1'; }catch(e){}
+    var ja=false; try{ ja=sessionStorage.getItem(c.funil)==='1'; }catch(e){}
     if(ja){ aberta=true; pronta(); return; }
     // espera as peças do envelope carregarem (no máximo 2,5 s) para ele cair inteiro
     var faltam=Array.prototype.filter.call(env.querySelectorAll('img'),function(i){ return !i.complete; }).length, foi=function(){ if(--faltam<=0) entra(); };

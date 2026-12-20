@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Uma carta da VESPRO™ para você</title>
+<meta name="description" content="Tem um presente da VESPRO™ dentro desta carta.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+<link rel="preconnect" href="https://connect.facebook.net">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/presente/env-frente.webp" as="image">
+<link rel="preload" href="../assets/presente/env-aba.webp" as="image">
+<meta name="theme-color" content="#060a10">
+
+<!-- ===================== CONFIGURAÇÃO =====================
+     Presente secreto de Natal, página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 27,90.
+     A dos COMPRADORES (R$ 19,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.
+     Anúncio -> esta página (carta + código) -> checkout do Acesso VIP de preço cheio, onde a pessoa cola o código.
+     Depois de "fim" a página mostra sozinha "Esta carta já fechou". O cupom na Wiapy precisa ser tirado à mão no mesmo horário.
+     Teste no computador: /carta/?teste=fechada mostra a carta fechada (só funciona em localhost). -->
+<script>
+window.PRESENTE = {
+  codigo: "NOELVESPRO",
+  cheio: "37,90", preco: "27,90",
+  checkout: "https://pay.wiapy.com/iTRVTC0ukQ3V",
+  nome: "Acesso VIP VESPRO (Presente Engajados)", funil: "presente-engajados",
+  depois: "../vip/",
+  fim: "2026-12-27T23:59:59-03:00",
+  metaPixelId: "1781303226340709",
+  clarityId: "yyc0uitibt"
+};
+(function(){
+  var h=document.documentElement, local=/^(localhost|127\.)/.test(location.hostname);
+  PRESENTE.local=local;
+  PRESENTE.acabou=Date.now()>new Date(PRESENTE.fim).getTime() || (local && /teste=fechada/.test(location.search));
+  h.className='js'+(PRESENTE.acabou?' acabou':'');
+})();
+(function(){
+  var id=PRESENTE.metaPixelId; if(!id||PRESENTE.local) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',id); fbq('track','PageView');
+  if(!PRESENTE.acabou) fbq('track','ViewContent',{content_name:PRESENTE.nome,currency:'BRL',value:parseFloat(PRESENTE.preco.replace(',','.'))});
+})();
+(function(){
+  var c=PRESENTE.clarityId; if(!c||PRESENTE.local) return;
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",c);
+  clarity('set','funil',PRESENTE.funil);
+})();
+</script>
+
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-italic-latin.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--bg:#060a10;--line:rgba(255,255,255,.12);--muted:#aeb5bf;--gold:#d9b878;--gold2:#f0d9a6;--tinta:#14203a;--ew:min(92vw,520px)}
+*{box-sizing:border-box}
+html{background:var(--bg)}html,body{margin:0;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.fundo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(rgba(4,7,14,.5),rgba(4,7,14,.66)),url(../assets/presente/fundo-azul.webp) center/cover}
+img{max-width:100%;height:auto;display:block}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+p{font-size:16px;line-height:1.55;margin:0 0 12px}
+h2{font-size:32px;line-height:1.1;margin:0 0 18px;text-align:center;font-weight:500;letter-spacing:-1px}
+h2 .serif{color:var(--gold2)}
+section{margin-top:60px}
+.junto{white-space:nowrap}.m{color:var(--muted)}.centro{text-align:center}
+.btn{display:block;width:100%;border:0;cursor:pointer;font-family:inherit;background-color:var(--gold);background-image:url(../assets/tex/impasto-shade-soft.webp);background-size:240px;background-blend-mode:soft-light;color:#0b0f15;text-decoration:none;font-weight:700;font-size:17px;text-align:center;padding:17px 16px;border-radius:12px;transition:transform .15s}
+.btn:hover{transform:scale(1.02)}.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* topo */
+.topo{text-align:center;padding:22px 20px 0}
+.topo .logo{width:132px;margin:0 auto 14px}
+.chamada{max-width:560px;margin:0 auto}
+h1{font-size:33px;line-height:1.08;margin:0 0 10px;font-weight:500;letter-spacing:-1px}
+h1 .serif{display:block;font-size:1.4em;line-height:1;color:var(--gold2)}
+.chamada p{color:#e3e7ee;margin:0 auto 18px;max-width:330px}
+
+/* ===== CARTA =====
+   Camadas, de trás para a frente: forro + aba aberta + luz (.tras), folha, bolso + aba fechada + lacre (.frente).
+   A animação fica no script "abrir a carta"; sem script a página já aparece com a carta aberta. Tudo reto, nada na diagonal. */
+.palco{position:relative;width:var(--ew);margin:0 auto}
+.env{position:relative;display:block;width:100%;aspect-ratio:1100/763;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.env>span{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;perspective:1100px}
+.env .tras{z-index:1}.env .frente{z-index:3}
+.env img,.env i{position:absolute;left:0;top:0;width:100%}
+.env .aberta{top:auto;bottom:calc(100% - var(--ew)*.08);transform-origin:50% calc(100% - var(--ew)*.04)}
+.env .aba{transform-origin:50% calc(var(--ew)*.04);filter:drop-shadow(0 8px 9px rgba(0,0,0,.5))}
+.env .selo{width:31%;height:44.7%;left:34.5%;top:38.5%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.env .selo img:first-child{clip-path:polygon(0 0,52% 0,47% 14%,54% 27%,46% 41%,53% 56%,47% 70%,54% 85%,49% 100%,0 100%)}
+.env .selo img:last-child{clip-path:polygon(51.6% 0,100% 0,100% 100%,48.6% 100%,53.6% 85%,46.6% 70%,52.6% 56%,45.6% 41%,53.6% 27%,46.6% 14%)}
+.env .halo{width:60%;height:86%;left:20%;top:18%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.75),rgba(255,190,90,.22) 45%,transparent 68%);opacity:0}
+.env .luz{left:6%;width:88%;top:auto;bottom:38%;height:130vh;background:linear-gradient(0deg,rgba(255,222,150,.95),rgba(255,196,96,.42) 26%,rgba(255,180,80,.1) 60%,transparent),radial-gradient(ellipse 60% 30% at 50% 100%,rgba(255,244,210,.95),transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);transform-origin:50% 100%;opacity:0}
+.folha{position:relative;z-index:2;width:91%;margin:0 auto calc(var(--ew)*-.43)}
+.folha:focus{outline:0}
+.folha>div{position:relative}
+.folha>div:before{content:"";position:absolute;left:12px;right:12px;top:14px;bottom:14px;box-shadow:0 10px 34px rgba(0,0,0,.6)}
+.papel{position:relative;background:url(../assets/presente/papel.webp) center/100% 100% no-repeat;color:var(--tinta);text-align:center;padding:42px 28px calc(var(--ew)*.31)}
+.abrir{width:var(--ew);margin:20px auto 0}
+.clarao{position:fixed;left:0;top:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% var(--cy,55%),rgba(255,238,196,.95),rgba(255,200,104,.5) 26%,transparent 62%)}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#neve{z-index:0}#ouro{z-index:9}
+.topo,main,footer{position:relative;z-index:1}main{overflow-x:clip}
+
+/* antes de abrir */
+.js .folha{display:none}
+.js .env .aberta{visibility:hidden}
+.js .depois-de-abrir{display:none}
+.js:not(.entrou) .topo .logo,.js:not(.entrou) .chamada,.js:not(.entrou) .palco,.js:not(.entrou) .abrir{opacity:0}
+.espera .env .selo{animation:respira 2.2s ease-in-out infinite}
+.espera .env .halo{animation:brilha 2.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.07)}}
+@keyframes brilha{0%,100%{opacity:.15}50%{opacity:.8}}
+/* depois de abrir */
+.abriu .env{cursor:default}
+.abriu .env .selo,.abriu .env .aba,.abriu .env .halo{display:none}
+.abriu .env .aberta{visibility:visible}
+.abriu .folha,.abriu .depois-de-abrir{display:block}
+.abriu .abrir,.abriu .chamada{display:none}
+.abriu .topo .logo{margin-bottom:22px}
+/* brilho que passa reto nos botões */
+.passa{position:relative;overflow:hidden}
+.passa:after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-110%);animation:passa 3.6s ease-in-out infinite}
+@keyframes passa{0%,55%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+/* seções que sobem ao rolar */
+.sobe{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.sobe.ja{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:after{transition:none!important;animation:none!important}canvas{display:none}}
+
+/* texto da carta */
+.papel h2{font-size:38px;line-height:1;color:var(--tinta);margin:0 0 16px;letter-spacing:0}
+.papel p{text-wrap:balance;font-size:16.5px;line-height:1.5;margin:0 0 12px;font-weight:450}
+.codigo{border:2px dashed #a87a2c;border-radius:12px;background:rgba(255,252,244,.72);padding:14px 10px 12px;margin:16px 0}
+.codigo b span{display:inline-block}
+.codigo b{display:block;font-size:27px;font-weight:800;letter-spacing:2px;line-height:1.1;margin-bottom:10px;-webkit-user-select:all;user-select:all}
+.copiar{border:0;border-radius:9px;background:#dcb873 url(../assets/tex/impasto-shade-soft.webp) 0 0/240px;background-blend-mode:soft-light;color:var(--tinta);font:600 15px Inter,system-ui,sans-serif;padding:12px 22px;cursor:pointer;min-width:190px}
+.copiar.ok{background:#1e6b45;color:#fff}
+.papel .btn{background-color:#14284f;color:#fff}
+.valores{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:16px 0 4px;white-space:nowrap}
+.valores s{position:relative;font-size:18px;color:#3f3a2c;text-decoration-color:#8d6420;text-decoration-thickness:1.5px}
+.valores b{font-size:39px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.papel .peq{font-size:14px;color:#4b4638;margin:0 0 14px}
+.papel .prazo{font-size:14.5px;font-weight:600;margin:14px 0 16px}
+.assina{font-size:27px!important;line-height:1.05!important;margin:0!important;color:var(--tinta)}
+.assina small{display:block;font-family:Inter;font-style:normal;font-size:14px;font-weight:600;margin-top:4px}
+
+/* coleções */
+.col{display:flex;gap:14px;align-items:center;background:rgba(8,12,20,.72);border:1px solid var(--line);border-radius:16px;padding:10px;margin:0 0 10px}
+.col img,.col .mais{flex:none;width:118px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.col .mais{border:2px dashed var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:300}
+.col .cx{position:relative;flex:none;overflow:hidden;border-radius:10px}.col .borrada{filter:blur(5px) brightness(.7)}
+.col .cx svg{position:absolute;left:50%;top:50%;width:26px;height:30px;transform:translate(-50%,-50%)}
+.col b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.2px}
+.col span{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+.col i{font-style:normal;color:var(--gold);font-weight:700}
+.col.dest{border-color:rgba(217,184,120,.5)}
+/* como usar */
+.passos{counter-reset:p;list-style:none;padding:0;margin:0}
+.passos li{counter-increment:p;position:relative;padding:0 0 18px 50px;font-size:15.5px;line-height:1.5;color:#dfe4eb}
+.passos li:before{content:counter(p);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:rgba(217,184,120,.12);box-shadow:inset 0 0 0 1px rgba(217,184,120,.5);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center}
+.passos b{display:block;color:#fff;font-size:16.5px}
+/* dúvidas */
+.caixa{background:rgba(8,12,20,.72);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-size:16px;font-weight:600;line-height:1.35;padding:15px 30px 15px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:2px;top:11px;font-size:24px;font-weight:300;color:var(--gold)}
+details[open] summary:after{content:"−"}
+details p{font-size:15px;color:#d3d8e0;margin:0 0 16px}
+.final{margin-top:30px}
+footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
+/* carta já fechada */
+.acabou-so{display:none}
+.acabou .acabou-so{display:block;text-align:center;padding-bottom:20px}.acabou .vivo{display:none!important}
+.acabou .acabou-so h1{margin-top:6px}.acabou .acabou-so p{max-width:360px;margin:0 auto 22px;color:#e3e7ee}
+@media (min-width:700px){h1{font-size:42px}.topo .logo{width:150px}.papel{padding-left:48px;padding-right:48px}h2{font-size:38px}.papel h2{font-size:44px}.codigo b{font-size:32px}.valores b{font-size:48px}.col img,.col .mais{width:140px}}
+@media (min-width:700px) and (max-height:880px){.topo{padding-top:14px}.topo .logo{width:104px;margin-bottom:8px}h1{font-size:36px}.chamada p{max-width:none;margin-bottom:8px}.abrir{margin-top:8px}}
+@media (max-width:374px){.valores b{font-size:34px}.codigo b{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+<canvas id="neve" aria-hidden="true"></canvas><canvas id="ouro" aria-hidden="true"></canvas><div class="clarao" id="clarao" aria-hidden="true"></div>
+
+<header class="topo">
+  <img class="logo" src="../assets/presente/cavalo-gorro.webp" alt="VESPRO" width="440" height="422">
+  <div class="chamada vivo">
+    <h1>O Papai Noel da VESPRO™ <span class="serif">lembrou de você.</span></h1>
+    <p>Tem um presente aqui dentro. Toca no lacre para abrir.</p>
+  </div>
+</header>
+
+<main>
+  <!-- A CARTA -->
+  <div class="palco vivo" id="palco">
+    <div class="folha" id="folha" tabindex="-1"><div><div class="papel">
+      <h2 class="serif">A gente já se conhece.</h2>
+      <p>Você já viu nossas pinturas passarem por aí. Talvez até tenha uma na sua tela agora.</p>
+      <p>Por isso esta carta chegou até você, e não está na nossa página de vendas. O presente é este código:</p>
+      <div class="codigo"><b data-codigo>NOELVESPRO</b><button class="copiar" type="button" data-copiar>Copiar código</button></div>
+      <p>Ele tira R$ 10 do Acesso VIP, que tem todas as nossas coleções.</p>
+      <div class="valores"><s>R$ <span data-cheio>37,90</span></s><b>R$ <span data-preco id="valor">27,90</span></b></div>
+      <p class="peq">Pagamento único, no Pix ou no cartão.</p>
+      <a class="btn passa" data-checkout data-local="carta" href="https://pay.wiapy.com/iTRVTC0ukQ3V">Usar meu presente</a>
+      <p class="prazo">O código vale até domingo, 27/12, às 23h59.</p>
+      <p class="assina serif">Feliz Natal,<small>VESPRO™</small></p>
+    </div></div></div>
+    <button class="env" id="env" type="button" aria-label="Abrir a carta">
+      <span class="tras"><img src="../assets/presente/env-tras.webp" alt="" width="1100" height="763"><i class="luz"></i><img class="aberta" src="../assets/presente/env-aberta.webp" alt="" width="1100" height="513"></span>
+      <span class="frente"><img src="../assets/presente/env-frente.webp" alt="" width="1100" height="763"><img class="aba" src="../assets/presente/env-aba.webp" alt="" width="1100" height="763"><i class="halo"></i><i class="selo"><img src="../assets/presente/lacre.webp" alt="" width="360" height="360"><img src="../assets/presente/lacre.webp" alt="" width="360" height="360"></i></span>
+    </button>
+  </div>
+  <button class="btn abrir passa vivo" id="abrir" type="button">Abrir minha carta</button>
+
+  <div class="wrap depois-de-abrir vivo">
+    <!-- O QUE O PRESENTE ABRE -->
+    <section>
+      <h2>O que o presente <span class="serif">abre</span></h2>
+      <div class="col"><img src="../assets/acervo/polo-nuvem-400.webp" alt="" loading="lazy" width="400" height="225"><div><b>Signature Collection</b><span><i>150 pinturas</i></span></div></div>
+      <div class="col"><img src="../assets/membros/shadows-1.webp" alt="" loading="lazy" width="400" height="225"><div><b>Shadows</b><span><i>200+</i> em preto e branco</span></div></div>
+      <div class="col"><img src="../assets/membros/sporting-1.webp" alt="" loading="lazy" width="400" height="225"><div><b>Sporting</b><span><i>30+</i> pinturas de esporte</span></div></div>
+      <div class="col"><img src="../assets/filmes/desktop/400/01.webp?v=wm2" alt="" loading="lazy" width="400" height="225"><div><b>Movies</b><span><i>80 cenas</i> de filmes e séries</span></div></div>
+      <div class="col dest"><div class="cx"><img class="borrada" src="../assets/acervo/no-risk-no-story-400.webp" alt="" loading="lazy" width="400" height="223"><svg viewBox="0 0 50 58" fill="none" aria-hidden="true"><rect x="3" y="24" width="44" height="31" rx="7" fill="#d9b878"/><path d="M12 24v-8a13 13 0 0 1 26 0v8" stroke="#d9b878" stroke-width="6"/><circle cx="25" cy="38" r="4.5" fill="#0a1020"/></svg></div><div><b>Exclusive Expansion</b><span><i>200+</i> que não estão no site</span></div></div>
+      <div class="col dest"><div class="mais" aria-hidden="true">+</div><div><b>As próximas coleções</b><span>Entram na sua área <i>sem pagar de novo</i></span></div></div>
+      <p class="centro m" style="margin-top:16px">Uma por uma, as que já saíram custam R$&nbsp;72,50.</p>
+    </section>
+
+    <!-- COMO USAR -->
+    <section>
+      <h2>Como <span class="serif">usar</span></h2>
+      <ol class="passos">
+        <li><b>Copie o código</b>É só tocar em "Copiar código".</li>
+        <li><b>Cole no checkout</b>No campo "Cupom de desconto", e toque em "Aplicar". O total tem que mudar para R$ <span data-preco>27,90</span>.</li>
+        <li><b>Pague e entre</b>Na área de membros, com o mesmo <span class="junto">e-mail</span> da compra.</li>
+      </ol>
+    </section>
+
+    <!-- DÚVIDAS -->
+    <section>
+      <h2>Dúvidas</h2>
+      <div class="caixa">
+        <details><summary>Já tenho uma coleção. Vale para mim?</summary><p>Vale. O que você já tem continua seu, e o VIP abre o resto.</p></details>
+        <details><summary>É assinatura?</summary><p>Não. Você paga uma vez e é seu para sempre.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu, a gente devolve.</p></details>
+        <details><summary>Esqueci de colar o código. E agora?</summary><p>Confira o total antes de pagar. Se aparecer R$ <span data-cheio>37,90</span>, o código não entrou.</p></details>
+      </div>
+      <a class="btn passa final" data-checkout data-local="final" href="https://pay.wiapy.com/iTRVTC0ukQ3V">Copiar código e usar meu presente</a>
+    </section>
+  </div>
+
+  <!-- DEPOIS DO PRAZO -->
+  <div class="acabou-so wrap">
+    <h1>Esta carta <span class="serif">já fechou.</span></h1>
+    <p>O código valeu até 27/12. O Acesso VIP continua aberto por R$ <span data-cheio>37,90</span>.</p>
+    <a class="btn" data-vip href="../vip/">Ver o Acesso VIP</a>
+  </div>
+</main>
+<footer>VESPRO™ · todos os direitos reservados</footer>
+
+<script>
+(function(){
+  var c=window.PRESENTE, h=document.documentElement;
+  var safe=function(fn){ try{ fn(); }catch(e){ if(window.console) console.error(e); } };
+  var cada=function(sel,fn){ Array.prototype.forEach.call(document.querySelectorAll(sel),fn); };
+  var num=function(s){ return parseFloat(String(s).replace(',','.')); };
+  var conta=function(nome,dados){ if(window.fbq) fbq('trackCustom',nome,dados||{}); if(window.clarity) clarity('event',nome.toLowerCase()); };
+
+  safe(function(){
+    cada('[data-codigo]',function(e){ e.textContent=c.codigo; });
+    cada('[data-preco]',function(e){ e.textContent=c.preco; });
+    cada('[data-cheio]',function(e){ e.textContent=c.cheio; });
+  });
+
+  // passa as UTMs para o checkout e para a página do VIP
+  var extra=[];
+  location.search.replace(/^\?/,'').split('&').forEach(function(par){ if(/^(utm_[a-z]+|src|sck|fbclid)=/.test(par)) extra.push(par); });
+  var com=function(link){ return link+(extra.length?(link.indexOf('?')<0?'?':'&')+extra.join('&'):''); };
+
+  // copiar: jeito antigo primeiro (funciona dentro do Instagram e antes de trocar de página), depois o novo
+  var copiar=function(){
+    var ok=false, t=document.createElement('textarea');
+    t.value=c.codigo; t.readOnly=true; t.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(t);
+    try{ t.select(); t.setSelectionRange(0,c.codigo.length); ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+    if(!ok && navigator.clipboard) return navigator.clipboard.writeText(c.codigo).then(function(){ return true; },function(){ return false; });
+    return { then:function(f){ f(ok); } };
+  };
+  safe(function(){
+    cada('[data-copiar]',function(b){
+      var volta, antes=b.textContent;
+      b.addEventListener('click',function(){
+        copiar().then(function(ok){
+          b.textContent=ok?'Código copiado':'Segure o código para copiar'; b.className='copiar'+(ok?' ok':'');
+          clearTimeout(volta); volta=setTimeout(function(){ b.textContent=antes; b.className='copiar'; },3000);
+        });
+        conta('CopiouCodigo');
+      });
+    });
+    cada('[data-checkout]',function(a){
+      a.href=com(c.checkout);
+      a.addEventListener('click',function(){
+        copiar();
+        if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:num(c.preco),currency:'BRL',content_name:c.nome});
+        if(window.clarity) clarity('event','clique_checkout_'+a.getAttribute('data-local'));
+      });
+    });
+    cada('[data-vip]',function(a){ a.href=com(c.depois); });
+  });
+
+  // ===== tinta no ar: neve atrás do texto e respingos dourados na frente =====
+  var calmo=window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var tinta={ solta:function(){}, chafariz:function(){} };
+  safe(function(){
+    if(calmo) return;
+    var A=document.getElementById('neve'), B=document.getElementById('ouro'), a=A.getContext('2d'), b=B.getContext('2d');
+    var W,H,R=Math.min(window.devicePixelRatio||1,1.75), neve=[], ouro=[], sujo=false, sorte=Math.random;
+    // pingos de tinta: forma irregular, com luz em cima e sombra embaixo, como o impasto
+    var pingo=function(claro,meio,escuro){
+      var c=document.createElement('canvas'), s=48, x, n=9, k, p=[]; c.width=c.height=s; x=c.getContext('2d');
+      for(k=0;k<n;k++){ var g=k/n*6.283, r=s*(.30+sorte()*.14); p.push([s/2+Math.cos(g)*r*(.8+sorte()*.4),s/2+Math.sin(g)*r*.8]); }
+      x.beginPath(); for(k=0;k<n;k++){ var q=p[(k+1)%n]; x.quadraticCurveTo(p[k][0],p[k][1],(p[k][0]+q[0])/2,(p[k][1]+q[1])/2); } x.closePath();
+      var d=x.createLinearGradient(0,s*.14,0,s*.86); d.addColorStop(0,claro); d.addColorStop(.45,meio); d.addColorStop(1,escuro); x.fillStyle=d; x.fill();
+      x.clip(); x.globalAlpha=.45; x.strokeStyle=claro; x.lineWidth=2; for(k=0;k<4;k++){ var y=s*(.24+k*.15); x.beginPath(); x.moveTo(s*.1,y); x.quadraticCurveTo(s/2,y+4*sorte()-2,s*.9,y); x.stroke(); }
+      return c;
+    };
+    var lista=function(n,c,m,e){ var l=[]; while(n--) l.push(pingo(c,m,e)); return l; };
+    var brancos=lista(5,'#ffffff','#e9edf5','#aab6cc'), dourados=lista(5,'#fff0c2','#e0b45c','#8a5d1e').concat(lista(2,'#ffffff','#f3ead6','#c9b48c')).concat(lista(1,'#ff8b7c','#c8201c','#6d0b0b'));
+    var mede=function(){ W=innerWidth; H=innerHeight; [A,B].forEach(function(c){ c.width=W*R; c.height=H*R; c.getContext('2d').setTransform(R,0,0,R,0,0); }); };
+    mede(); addEventListener('resize',function(){ if(innerWidth!==W||Math.abs(innerHeight-H)>160) mede(); });
+    var floco=function(alto){ var z=sorte(); return {x:sorte()*W,y:alto?-20:sorte()*H,z:z,s:3+z*z*11,v:16+z*42,f:sorte()*6.28,i:brancos[sorte()*brancos.length|0],o:.22+z*.5}; };
+    for(var n=W<700?40:80;n--;) neve.push(floco());
+    tinta.solta=function(x,y,n,forca,cima){
+      while(n--){ var g=sorte()*6.283, v=forca*(.25+sorte()*.75);
+        ouro.push({x:x,y:y,vx:Math.cos(g)*v*(cima?.35:1),vy:cima?-v*(.7+sorte()*.6):Math.sin(g)*v-forca*.28,s:5+Math.pow(sorte(),2.2)*22,t:0,d:1+sorte()*1.3,f:sorte()*6.28,w:5+sorte()*9,i:dourados[sorte()*dourados.length|0]}); }
+    };
+    tinta.chafariz=function(pega,ms){ var ate=performance.now()+ms; (function mais(){ var q=pega(); tinta.solta(q.x+(sorte()-.5)*q.w,q.y,3,620,true); if(performance.now()<ate) setTimeout(mais,34); })(); };
+    var ult=0;
+    (function quadro(ag){
+      requestAnimationFrame(quadro); var dt=Math.min((ag-ult)/1000||0,.05); ult=ag; if(document.hidden) return;
+      a.clearRect(0,0,W,H);
+      neve.forEach(function(p,i){ p.y+=p.v*dt; p.f+=dt*(.5+p.z); if(p.y>H+20) p=neve[i]=floco(true); a.globalAlpha=p.o; a.drawImage(p.i,p.x+Math.sin(p.f)*10*p.z-p.s/2,p.y-p.s/2,p.s,p.s); });
+      if(!ouro.length){ if(sujo){ b.clearRect(0,0,W,H); sujo=false; } return; }
+      b.clearRect(0,0,W,H); sujo=true;
+      ouro=ouro.filter(function(p){ p.t+=dt; if(p.t>p.d||p.y>H+40) return false;
+        var f=Math.pow(.2,dt); p.vx*=f; p.vy=p.vy*f+980*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+        var vira=Math.abs(Math.cos(p.f+p.t*p.w))*.75+.25; b.globalAlpha=Math.min(1,(p.d-p.t)*2.4); b.drawImage(p.i,p.x-p.s/2,p.y-p.s*vira/2,p.s,p.s*vira); return true; });
+    })(0);
+  });
+
+  // ===== abrir a carta =====
+  safe(function(){
+    if(c.acabou){ h.classList.add('entrou'); return; }
+    var $=function(s){ return document.querySelector(s); }, env=$('#env'), botao=$('#abrir'), folha=$('#folha'), palco=$('#palco'), papel=$('.papel');
+    var anima=!calmo && !!document.body.animate, aberta=false;
+    var mola='cubic-bezier(.2,.9,.25,1)', suave='cubic-bezier(.3,.05,.15,1)';
+    var mexe=function(e,quadros,ms,espera,curva){ return e.animate(quadros,{duration:ms,delay:espera||0,easing:curva||mola,fill:'both'}); };
+    var meio=function(e){ var r=e.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,r:r}; };
+    var brilho=function(y,forte,ms){ var l=$('#clarao'); l.style.setProperty('--cy',y+'px'); mexe(l,[{opacity:0},{opacity:forte,offset:.18},{opacity:0}],ms,0,'ease-out'); };
+
+    // a carta aberta de uma vez (volta do checkout, aparelho antigo ou movimento reduzido)
+    var pronta=function(){ h.classList.remove('espera'); h.classList.add('entrou','abriu'); env.disabled=true; try{ sessionStorage.setItem(c.funil,'1'); }catch(e){} observa(); };
+
+    // seções de baixo sobem quando aparecem na tela
+    var observa=function(){
+      if(!anima || !window.IntersectionObserver) return;
+      var o=new IntersectionObserver(function(l){ l.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('ja'); o.unobserve(x.target); } }); },{rootMargin:'0px 0px -7% 0px'});
+      cada('.depois-de-abrir h2,.col,.passos li,.caixa,.final',function(e){ e.classList.add('sobe'); o.observe(e); });
+    };
+
+    // entrada: cavalo, frase e o envelope que cai e assenta
+    var entra=function(){
+      if(h.classList.contains('entrou')) return;
+      h.classList.add('entrou'); if(!anima){ h.classList.add('espera'); return; }
+      mexe($('.topo .logo'),[{opacity:0,transform:'translateY(-26px)'},{opacity:1,transform:'none'}],700);
+      mexe($('.chamada h1'),[{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],700,180);
+      mexe($('.chamada p'),[{opacity:0},{opacity:1}],600,420);
+      mexe(palco,[{opacity:1,transform:'translateY(-105vh)',easing:'cubic-bezier(.5,0,.9,.55)'},{transform:'translateY(0) scale(1.03,.94)',offset:.55,easing:'ease-out'},{transform:'translateY(-26px) scale(.99,1.02)',offset:.74,easing:'ease-in'},{transform:'translateY(0) scale(1.01,.985)',offset:.9},{opacity:1,transform:'none'}],1150,350,'linear').onfinish=function(){ this.cancel(); if(!aberta) h.classList.add('espera'); };
+      setTimeout(function(){ var m=meio(palco); tinta.solta(m.x-m.w*.4,m.r.bottom,9,260); tinta.solta(m.x+m.w*.4,m.r.bottom,9,260); },990);
+      mexe(botao,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],600,1250).onfinish=function(){ this.cancel(); };
+    };
+
+    var abrir=function(){
+      if(aberta) return; aberta=true; conta('AbriuCarta');
+      if(!anima){ pronta(); window.scrollTo(0,0); return; }
+      h.classList.remove('espera');
+      var selo=$('.selo'), m=meio(selo), metades=selo.querySelectorAll('img'), aba=$('.aba'), ab=$('.aberta'), luz=$('.luz'), halo=$('.halo');
+      // 1. o lacre afunda, racha e cai em duas metades
+      mexe(selo,[{transform:'none'},{transform:'scale(.86)'}],130,0,'ease-in');
+      mexe(halo,[{opacity:.2,transform:'scale(.6)'},{opacity:1,transform:'scale(1.5)',offset:.4},{opacity:.0,transform:'scale(2.1)'}],900,110,'ease-out');
+      setTimeout(function(){
+        if(navigator.vibrate) try{ navigator.vibrate([18,40,30]); }catch(e){}
+        tinta.solta(m.x,m.y,innerWidth<700?85:130,900); brilho(m.y,.75,700);
+        mexe(selo,[{transform:'scale(.86)'},{transform:'scale(1.06)'}],120,0,'ease-out');
+        [-1,1].forEach(function(l,i){ mexe(metades[i],[{transform:'none',opacity:1,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:'translate('+l*30+'%,-16%)',opacity:1,offset:.32,easing:'cubic-bezier(.5,0,.9,.5)'},{transform:'translate('+l*62+'%,260%)',opacity:0}],900,0,'linear'); });
+        mexe(palco,[0,-7,6,-4,3,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),340,0,'linear').onfinish=function(){ this.cancel(); };
+      },130);
+      mexe($('.chamada'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-18px)'}],360,120);
+      mexe(botao,[{opacity:1},{opacity:0}],260,60);
+      // 2. a aba gira para cima em 3D e a luz sai de dentro
+      mexe(aba,[{transform:'rotateX(0deg)'},{transform:'rotateX(90deg)'}],330,520,'cubic-bezier(.5,0,1,.7)');
+      setTimeout(function(){ ab.style.visibility='visible'; aba.style.visibility='hidden'; },850);
+      mexe(ab,[{transform:'rotateX(-90deg)'},{transform:'rotateX(12deg)',offset:.62},{transform:'none'}],620,850,'cubic-bezier(.1,.6,.3,1)');
+      mexe(luz,[{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(.8)',offset:.3},{opacity:.9,transform:'scaleY(1)',offset:.6},{opacity:0,transform:'scaleY(1)'}],2900,720,'ease-out');
+      // 3. a carta sobe
+      setTimeout(sobe,1150);
+    };
+
+    var sobe=function(){
+      window.scrollTo(0,0);
+      var antes=env.getBoundingClientRect().top;
+      pronta();
+      var f=folha.getBoundingClientRect(), depois=env.getBoundingClientRect().top, T=1750, dentro=folha.firstElementChild;
+      // primeiro a ponta da folha desliza de trás do bolso; depois a folha cresce enquanto o envelope desce
+      var P=320, L=env.offsetWidth, O=L*.43, F=f.height, corta=function(alto){ return 'inset(-40px -50px '+(F-alto)+'px -50px)'; };
+      mexe(palco,[{transform:'translateY('+(antes-f.top)+'px)'},{transform:'none'}],T,P,suave).onfinish=function(){ this.cancel(); };
+      mexe(dentro,[{transform:'translateY('+O+'px)',clipPath:corta(L*.2)},{transform:'none',clipPath:corta(O+L*.2)}],P,0,'ease-out').onfinish=function(){ this.cancel(); };
+      dentro.animate([{clipPath:corta(O+L*.2)},{clipPath:corta(F+L*.2)}],{duration:T,delay:P,easing:suave,fill:'forwards'}).onfinish=function(){ this.cancel(); };
+      cada('.env>span',function(e){ mexe(e,[{transform:'translateY('+(f.top-depois)+'px)'},{transform:'none'}],T,P,suave).onfinish=function(){ this.cancel(); }; });
+      brilho(antes+20,.55,1300);
+      tinta.chafariz(function(){ var r=env.querySelector('.tras').getBoundingClientRect(); return {x:r.left+r.width/2,y:Math.min(r.top+r.height*.25,innerHeight),w:r.width*.7}; },750);
+      // 4. o texto aparece linha por linha
+      var i=0; Array.prototype.forEach.call(papel.children,function(e){ if(i<9) mexe(e,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],650,680+i*125).onfinish=function(){ this.cancel(); }; i++; });
+      // 5. o código é carimbado letra por letra
+      var cod=$('[data-codigo]'), caixa=$('.codigo'), base=1380; cod.setAttribute('aria-label',c.codigo);
+      cod.innerHTML=c.codigo.split('').map(function(l){ return '<span aria-hidden="true">'+l+'</span>'; }).join('');
+      Array.prototype.forEach.call(cod.children,function(s,k){
+        mexe(s,[{opacity:0,transform:'translateY(-30px) scale(2.6)',color:'#d9a441'},{opacity:1,transform:'scale(.9)',color:'#d9a441',offset:.6},{opacity:1,transform:'none',color:'#14203a'}],380,base+k*75,'cubic-bezier(.4,0,.6,1)');
+      });
+      setTimeout(function(){ var q=meio(cod); tinta.solta(q.r.left+10,q.y,22,430); tinta.solta(q.r.right-10,q.y,22,430); if(navigator.vibrate) try{ navigator.vibrate(22); }catch(e){}
+        mexe(caixa,[{transform:'none',boxShadow:'0 0 0 0 rgba(240,190,90,.9)'},{transform:'scale(1.045)',offset:.3},{transform:'none',boxShadow:'0 0 0 26px rgba(240,190,90,0)'}],700,0,'ease-out'); },base+c.codigo.length*75+230);
+      // 6. o preço desce do cheio para o do presente
+      var v=$('#valor'), de=num(c.cheio), para=num(c.preco), ini=performance.now()+base+750, dur=1000; v.textContent=c.cheio;
+      var caixaV=v.parentNode; 
+      (function desce(){ var k=(performance.now()-ini)/dur; k=k<0?0:k>1?1:k; v.textContent=(de+(para-de)*(1-Math.pow(1-k,3))).toFixed(2).replace('.',',');
+        if(k<1) requestAnimationFrame(desce); else { v.textContent=c.preco; mexe(caixaV,[{transform:'scale(1)'},{transform:'scale(1.16)',offset:.35},{transform:'scale(1)'}],480,0,'ease-out'); } })();
+      setTimeout(function(){ folha.focus({preventScroll:true}); },T);
+    };
+
+    env.addEventListener('click',abrir); botao.addEventListener('click',abrir);
+    // quem volta do checkout encontra a carta já aberta
+    var ja=false; try{ ja=sessionStorage.getItem(c.funil)==='1'; }catch(e){}
+    if(ja){ aberta=true; pronta(); return; }
+    // espera as peças do envelope carregarem (no máximo 2,5 s) para ele cair inteiro
+    var faltam=Array.prototype.filter.call(env.querySelectorAll('img'),function(i){ return !i.complete; }).length, foi=function(){ if(--faltam<=0) entra(); };
+    if(!faltam) entra(); else { Array.prototype.forEach.call(env.querySelectorAll('img'),function(i){ if(!i.complete){ i.addEventListener('load',foi); i.addEventListener('error',foi); } }); setTimeout(entra,2500); }
+  });
+
+  // se a página ficar aberta até o prazo, ela troca sozinha
+  safe(function(){
+    if(c.acabou) return;
+    setInterval(function(){ if(Date.now()>new Date(c.fim).getTime()) location.reload(); },30000);
+  });
+})();
+</script>
+</body>
+</html>
