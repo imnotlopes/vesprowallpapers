@@ -15,6 +15,24 @@
 <link rel="preconnect" href="https://www.facebook.com" />
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+<!-- ===================== NATAL =====================
+     Abertura com o envelope (uma vez por visita), neve pintada, nome VESPRO no topo e ouro na oferta. Código em assets/natal/natal.js.
+     abertura:false deixa só a neve, o nome e o ouro. Depois de "fim" tudo some sozinho e a página volta ao normal.
+     A abertura é pulada em internet lenta, movimento reduzido, link com #, ou se as peças não chegarem em 1,8 s.
+     Teste no computador: /?teste=natal repete a abertura, /?teste=semnatal mostra a página normal (só em localhost). -->
+<script>
+window.NATAL={abertura:true, fim:"2026-12-27T23:59:59-03:00",
+  // carta escondida (assets/natal/carta.js): o código é um cupom da Wiapy, na Coleção Completa. ligada:true esconde a carta e o aviso
+  carta:{ligada:true, codigo:"ACHEINOEL", cheio:"21,90", preco:"16,90"}};
+(function(){
+  var n=NATAL, d=document.documentElement, t=/^(localhost|127\.)/.test(location.hostname)?location.search:'', ja=false, w=navigator.connection||{};
+  if(Date.now()>new Date(n.fim).getTime() || /teste=semnatal/.test(t)) return;
+  d.className+=' natal';
+  try{ ja=sessionStorage.getItem('natal')==='1'; }catch(e){ ja=true; }
+  if(/teste=natal/.test(t)) ja=false;
+  if(n.abertura && !ja && !location.hash && !w.saveData && !/2g|3g/.test(w.effectiveType||'') && 'animate' in d && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) d.className+=' natal-abre';
+})();
+</script>
 <!-- ===================== CONFIGURAÇÃO =====================
      Preencha o ID do pixel do Meta e os 3 links de checkout.
      Nada mais precisa ser alterado no código.
@@ -249,9 +267,46 @@ body{-webkit-touch-callout:none}
   #upsell ul > li + li{margin-top:.4rem}
   #upsell .mb-6{margin-bottom:1rem}
 }
+
+/* ===== NATAL ===== (some sozinho depois do prazo, ver NATAL no começo do arquivo) */
+.natal-logo{display:none}
+.natal .natal-logo{display:block;position:absolute;top:38px;left:50%;width:124px;height:auto;margin-left:-62px}
+@media (min-width:768px){.natal .natal-logo{top:44px;width:150px;margin-left:-75px}}
+#natal-neve,#natal-ouro{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#natal-neve{z-index:0}#natal-ouro{z-index:210}
+.natal #oferta [data-checkout="completa"]{position:relative;overflow:hidden}
+.natal #oferta [data-checkout="completa"]::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-110%);animation:natal-passa 3.6s ease-in-out infinite}
+@keyframes natal-passa{0%,55%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+#natal-capa{--ew:min(84vw,470px);position:fixed;left:0;top:0;right:0;bottom:0;z-index:200;overflow:hidden;background:linear-gradient(rgba(4,7,14,.45),rgba(4,7,14,.62)),#0a1426 url(assets/tex/impasto-navy.webp?v=2) center/760px}
+#natal-capa .n-env{position:absolute;left:50%;top:50%;width:var(--ew);height:calc(var(--ew)*.6934);margin:calc(var(--ew)*-.24) 0 0 calc(var(--ew)*-.5);transform:translateY(-105vh)}
+.natal-pronta #natal-capa .n-env{transform:none;opacity:.01;will-change:transform}
+.natal-roda #natal-capa .n-env{opacity:1}
+#natal-capa span{position:absolute;left:0;top:0;width:100%;height:100%;perspective:1100px}
+#natal-capa img,#natal-capa i{position:absolute;left:0;top:0;width:100%;max-width:none}
+#natal-capa .n-aberta{opacity:0;top:auto;bottom:calc(100% - var(--ew)*.08);transform-origin:50% calc(100% - var(--ew)*.04)}
+#natal-capa .n-aba{transform-origin:50% calc(var(--ew)*.04)}
+#natal-capa .n-selo{width:31%;height:44.7%;left:34.5%;top:38.5%}
+#natal-capa .n-selo img:first-child{clip-path:polygon(0 0,52% 0,47% 14%,54% 27%,46% 41%,53% 56%,47% 70%,54% 85%,49% 100%,0 100%)}
+#natal-capa .n-selo img:last-child{clip-path:polygon(51.6% 0,100% 0,100% 100%,48.6% 100%,53.6% 85%,46.6% 70%,52.6% 56%,45.6% 41%,53.6% 27%,46.6% 14%)}
+#natal-capa .n-luz{left:6%;width:88%;top:auto;bottom:38%;height:130vh;opacity:0;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,222,150,.95),rgba(255,196,96,.42) 26%,rgba(255,180,80,.1) 60%,transparent),radial-gradient(ellipse 60% 30% at 50% 100%,rgba(255,244,210,.95),transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+#natal-capa .n-clarao{height:100%;opacity:0;background:radial-gradient(circle at 50% 52%,rgba(255,238,196,.95),rgba(255,200,104,.5) 30%,rgba(255,190,90,.12) 70%)}
 </style>
+<script defer src="assets/natal/natal.js?v=1"></script>
+<script defer src="assets/natal/carta.js?v=1"></script>
 </head>
 <body>
+<script>
+/* Capa da abertura de Natal: só existe quando ela vai rodar, e sai sozinha se algo atrasar */
+(function(){
+  var n=window.NATAL, d=document.documentElement; if(!n || d.className.indexOf('natal-abre')<0) return;
+  var i=function(f,c){ return '<img src="assets/natal/'+f+'.webp?v=1" alt="" class="'+(c||'')+'">'; };
+  document.body.insertAdjacentHTML('afterbegin','<div id="natal-capa" aria-hidden="true"><div class="n-env"><span>'+i('env-tras')+'<i class="n-luz"></i>'+i('env-aberta','n-aberta')+'</span><span>'+i('env-frente')+i('env-aba','n-aba')+'<i class="n-selo">'+i('lacre')+i('lacre')+'</i></span></div><i class="n-clarao"></i></div>');
+  var c=document.getElementById('natal-capa');
+  n.tira=function(ms){ if(n.saiu) return; n.saiu=true; c.style.pointerEvents='none'; c.style.transition='opacity '+ms+'ms ease-out'; c.style.opacity=0; setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },ms+60); };
+  setTimeout(function(){ if(!n.comecou) n.tira(260); },1800);
+  setTimeout(function(){ n.tira(260); },5500);
+})();
+</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1781303226340709&ev=PageView&noscript=1"></noscript>
 <div id="root">
 <div class="relative min-h-screen text-foreground">
@@ -296,6 +351,7 @@ body{-webkit-touch-callout:none}
 <div aria-hidden="true" class="fl fl-2xl" style="left: calc(50% + 300px); bottom: 3%; --w: 110px; --rot: -6deg; opacity: 0.4; animation: drift 6.4s ease-in-out -5s infinite;"><img sizes="(min-width: 1024px) 224px, 160px" srcset="assets/desktop/340/40.webp?v=wm2 340w, assets/desktop/400/40.webp?v=wm2 400w, assets/desktop/800/40.webp?v=wm2 800w" src="assets/desktop/400/40.webp?v=wm2" alt="" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover rounded-xl ring-1 ring-white/20 shadow-2xl shadow-black/60"></div>
 <div class="relative z-10 flex flex-col items-center text-center px-6 pt-24 md:pt-28 max-w-5xl mx-auto">
   <div aria-hidden="true" class="absolute top-0 left-1/2 -translate-x-1/2 w-[140%] h-64 pointer-events-none -z-[1]" style="background: radial-gradient(ellipse at center, hsl(214 60% 28% / 0.4), transparent 65%); filter: blur(20px);"></div>
+  <img class="natal-logo" src="assets/presente/vespro-letras.webp" alt="" width="560" height="97" loading="lazy" decoding="async">
   <div class="reveal"><h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-[-2px]">Transforme sua tela em uma <span class="font-serif italic font-normal">pintura</span></h1></div>
 </div>
 <div class="reveal relative z-10 w-full mt-10 md:mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" style="transition-delay: 0.1s;">
