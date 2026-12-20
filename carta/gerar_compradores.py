@@ -1,15 +1,14 @@
-"""Gera presente/index.html (página dos COMPRADORES, R$ 19,90) a partir de carta/index.html (ENGAJADOS, R$ 27,90).
+"""Gera presente/index.html (página dos COMPRADORES) a partir de carta/index.html (ENGAJADOS). As duas a R$ 29,90 desde 20/12/2026.
 Muda só a configuração e os textos da lista TROCAS. Uso: python carta/gerar_compradores.py"""
 import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 t = open(os.path.join(R, 'carta', 'index.html'), encoding='utf-8', newline='').read()
 TROCAS = [
  # configuração
- ("página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 27,90.\n     A dos COMPRADORES (R$ 19,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.",
-  "página dos COMPRADORES: R$ 19,90.\n     ARQUIVO GERADO por carta/gerar_compradores.py a partir de /carta/ (engajados, R$ 27,90). Não edite aqui."),
+ ("página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 29,90.\n     A dos COMPRADORES (também R$ 29,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.",
+  "página dos COMPRADORES: R$ 29,90.\n     ARQUIVO GERADO por carta/gerar_compradores.py a partir de /carta/ (engajados). Não edite aqui."),
  ("/carta/?teste=fechada", "/presente/?teste=fechada"),
  ('codigo: "NOELVESPRO"', 'codigo: "NOELDECASA"'),
- ('preco: "27,90"', 'preco: "19,90"'),
  ("(Presente Engajados)", "(Presente Compradores)"),
  ('funil: "presente-engajados"', 'funil: "presente-compradores"'),
  # textos
@@ -19,10 +18,8 @@ TROCAS = [
  ("<p>Por isso esta carta chegou até você, e não está na nossa página de vendas. O presente é este código:</p>",
   "<p>Este código é só para quem já é cliente, e não está na nossa página de vendas:</p>"),
  ("<b data-codigo>NOELVESPRO</b>", "<b data-codigo>NOELDECASA</b>"),
- ("<p>Ele tira R$ 10 do Acesso VIP, que tem todas as nossas coleções.</p>",
-  "<p>Ele tira R$ 18 do Acesso VIP, que abre todas as coleções que faltam na sua área.</p>"),
- ('id="valor">27,90<', 'id="valor">19,90<'),
- ('mudar para R$ <span data-preco>27,90</span>', 'mudar para R$ <span data-preco>19,90</span>'),
+ ("<p>Ele tira R$ 8 do Acesso VIP, que tem todas as nossas coleções.</p>",
+  "<p>Ele tira R$ 8 do Acesso VIP, que abre todas as coleções que faltam na sua área.</p>"),
  ('<li><b>Pague e entre</b>Na área de membros, com o mesmo <span class="junto">e-mail</span> da compra.</li>',
   '<li><b>Pague e entre</b>Use o mesmo <span class="junto">e-mail</span> da sua outra compra. Assim fica tudo na mesma área.</li>'),
  ("<summary>Já tenho uma coleção. Vale para mim?</summary><p>Vale. O que você já tem continua seu, e o VIP abre o resto.</p>",
@@ -31,6 +28,6 @@ TROCAS = [
 for a, b in TROCAS:
     assert t.count(a) == 1, (t.count(a), a)
     t = t.replace(a, b)
-assert '27,90' not in t.split('<style>')[0].split('<script>', 1)[1] and '27,90' not in t.split('<body>')[1] and 'NOELVESPRO' not in t
+assert 'NOELVESPRO' not in t and t.count('29,90') == 4, t.count('29,90')
 open(os.path.join(R, 'presente', 'index.html'), 'w', encoding='utf-8', newline='').write(t)
 print('gerado: presente/index.html')

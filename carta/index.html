@@ -16,15 +16,15 @@
 <meta name="theme-color" content="#060a10">
 
 <!-- ===================== CONFIGURAÇÃO =====================
-     Presente secreto de Natal, página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 27,90.
-     A dos COMPRADORES (R$ 19,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.
+     Presente secreto de Natal, página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 29,90.
+     A dos COMPRADORES (também R$ 29,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.
      Anúncio -> esta página (carta + código) -> checkout do Acesso VIP de preço cheio, onde a pessoa cola o código.
      Depois de "fim" a página mostra sozinha "Esta carta já fechou". O cupom na Wiapy precisa ser tirado à mão no mesmo horário.
      Teste no computador: /carta/?teste=fechada mostra a carta fechada (só funciona em localhost). -->
 <script>
 window.PRESENTE = {
   codigo: "NOELVESPRO",
-  cheio: "37,90", preco: "27,90",
+  cheio: "37,90", preco: "29,90",
   checkout: "https://pay.wiapy.com/iTRVTC0ukQ3V",
   nome: "Acesso VIP VESPRO (Presente Engajados)", funil: "presente-engajados",
   depois: "../vip/",
@@ -64,7 +64,7 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px}
 p{font-size:16px;line-height:1.55;margin:0 0 12px}
 h2{font-size:32px;line-height:1.1;margin:0 0 18px;text-align:center;font-weight:500;letter-spacing:-1px}
-h2 .serif{color:var(--gold2)}
+h2 .serif{color:var(--gold2)}h2 .nome{display:inline-block;white-space:nowrap}
 section{margin-top:60px}
 .junto{white-space:nowrap}.m{color:var(--muted)}.centro{text-align:center}
 .btn{display:block;width:100%;border:0;cursor:pointer;font-family:inherit;background-color:var(--gold);background-image:url(../assets/tex/impasto-shade-soft.webp);background-size:240px;background-blend-mode:soft-light;color:#0b0f15;text-decoration:none;font-weight:700;font-size:17px;text-align:center;padding:17px 16px;border-radius:12px;transition:transform .15s}
@@ -203,8 +203,8 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       <p>Você já viu nossas pinturas passarem por aí. Talvez até tenha uma na sua tela agora.</p>
       <p>Por isso esta carta chegou até você, e não está na nossa página de vendas. O presente é este código:</p>
       <div class="codigo"><b data-codigo>NOELVESPRO</b><button class="copiar" type="button" data-copiar>Copiar código</button></div>
-      <p>Ele tira R$ 10 do Acesso VIP, que tem todas as nossas coleções.</p>
-      <div class="valores"><s>R$ <span data-cheio>37,90</span></s><b>R$ <span data-preco id="valor">27,90</span></b></div>
+      <p>Ele tira R$ 8 do Acesso VIP, que tem todas as nossas coleções.</p>
+      <div class="valores"><s>R$ <span data-cheio>37,90</span></s><b>R$ <span data-preco id="valor">29,90</span></b></div>
       <p class="peq">Preço de pré-lançamento. Pagamento único, no Pix ou no cartão.</p>
       <a class="btn passa" data-checkout data-local="carta" href="https://pay.wiapy.com/iTRVTC0ukQ3V">Usar meu presente</a>
       <p class="prazo">O código vale até domingo, 27/12, às 23h59.</p>
@@ -227,14 +227,14 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       <div class="col"><img src="../assets/filmes/desktop/400/01.webp?v=wm2" alt="" loading="lazy" width="400" height="225"><div><b>Movies</b><span><i>80 cenas</i> de filmes e séries</span></div></div>
       <div class="col dest"><div class="cx"><img class="borrada" src="../assets/acervo/no-risk-no-story-400.webp" alt="" loading="lazy" width="400" height="223"><svg viewBox="0 0 50 58" fill="none" aria-hidden="true"><rect x="3" y="24" width="44" height="31" rx="7" fill="#d9b878"/><path d="M12 24v-8a13 13 0 0 1 26 0v8" stroke="#d9b878" stroke-width="6"/><circle cx="25" cy="38" r="4.5" fill="#0a1020"/></svg></div><div><b>Exclusive Expansion</b><span><i>200+</i> que não estão no site</span></div></div>
       <div class="col dest"><img src="../assets/presente/colecao-nova.webp" alt="" loading="lazy" width="400" height="225"><div><b>Coleção nova</b><span>Chega em <i>05/01</i></span></div></div>
-      <div class="col dest"><div class="nome-club" aria-hidden="true"><img src="../assets/presente/vespro-letras.webp" alt="" loading="lazy" width="560" height="97"><em class="serif">Club</em></div><div><b>VESPRO Club</b><span>A nossa <i>comunidade exclusiva</i></span></div></div>
+      <div class="col dest"><div class="nome-club" aria-hidden="true"><img src="../assets/presente/vespro-letras.webp" alt="" loading="lazy" width="560" height="97"><em class="serif">Digital Club</em></div><div><b>VESPRO Digital Club</b><span>A nossa <i>comunidade exclusiva</i></span></div></div>
       <div class="col dest"><div class="mais" aria-hidden="true">+</div><div><b>As próximas coleções</b><span>Entram na sua área <i>sem pagar de novo</i></span></div></div>
       <p class="centro m" style="margin-top:16px">Uma por uma, as que já saíram custam R$&nbsp;72,50.</p>
     </section>
 
     <!-- PRÉ-LANÇAMENTO: COLEÇÃO NOVA E CLUB -->
     <section>
-      <h2>Vem aí o VESPRO <span class="serif">Club</span></h2>
+      <h2>Vem aí o <span class="nome">VESPRO <span class="serif">Digital Club</span></span></h2>
       <div class="caixa club">
         <p>Estamos abrindo uma comunidade exclusiva da VESPRO™, e uma coleção nova chega em 05/01. Isto ainda é o pré-lançamento: quem pega o Acesso VIP agora já garante as duas.</p>
         <p class="serif grita">Cara, tu não vai deixar essa oportunidade passar, né?</p>
@@ -248,7 +248,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       <h2>Como <span class="serif">usar</span></h2>
       <ol class="passos">
         <li><b>Copie o código</b>É só tocar em "Copiar código".</li>
-        <li><b>Cole no checkout</b>No campo "Cupom de desconto", e toque em "Aplicar". O total tem que mudar para R$ <span data-preco>27,90</span>.</li>
+        <li><b>Cole no checkout</b>No campo "Cupom de desconto", e toque em "Aplicar". O total tem que mudar para R$ <span data-preco>29,90</span>.</li>
         <li><b>Pague e entre</b>Na área de membros, com o mesmo <span class="junto">e-mail</span> da compra.</li>
       </ol>
     </section>
