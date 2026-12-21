@@ -28,6 +28,9 @@
     '.n-acha:focus-visible,#natal-carta :focus-visible,.n-lembra:focus-visible{outline:3px solid #f0d9a6;outline-offset:2px}'+
     '#natal-aviso{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;width:min(92vw,420px);margin-left:calc(min(92vw,420px)/-2);display:flex;align-items:center;gap:12px;text-align:left;border:0;cursor:pointer;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#14203a;background:#f3e8d0 url(assets/tex/impasto-shade-soft.webp) 0 0/240px;background-blend-mode:soft-light;border-radius:14px;padding:12px 16px 12px 12px;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.25,1);pointer-events:none}'+
     '#natal-aviso.ve{opacity:1;transform:none;pointer-events:auto}#natal-aviso img{flex:none;width:44px;height:44px}'+
+    '#natal-selo{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s;pointer-events:none;-webkit-tap-highlight-color:transparent}'+
+    '#natal-selo.ve{opacity:1;transform:none;pointer-events:auto;animation:n-bate 4s ease-in-out 1s infinite}#natal-selo img{display:block;width:100%;height:100%}'+
+    '@keyframes n-bate{0%,84%,100%{transform:none}90%{transform:scale(1.14)}95%{transform:scale(.96)}}'+
     '.n-lembra{display:block;margin:12px auto 0;padding:9px 14px;border:1px dashed #d9b878;border-radius:10px;background:rgba(217,184,120,.1);color:#f0d9a6;font:600 14px/1.35 Inter,system-ui,sans-serif;cursor:pointer}'+
     '.n-trava,.n-trava body{overflow:hidden}'+
     '#natal-carta{position:fixed;left:0;top:0;right:0;bottom:0;z-index:199;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;background:rgba(4,8,18,.9)}'+
@@ -42,7 +45,7 @@
     '#natal-carta .a{font:italic 400 27px/1.05 "Instrument Serif",Georgia,serif;margin:14px 0 0}#natal-carta .a small{display:block;font:600 14px Inter,system-ui,sans-serif;margin-top:4px}'+
     '#natal-carta .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;background:none;color:#14203a;font:300 30px/1 Inter,system-ui,sans-serif;cursor:pointer}'+
     '@media (max-width:374px){#natal-carta .p{padding-left:22px;padding-right:22px}#natal-carta .c b{font-size:23px}}'+
-    '@media (prefers-reduced-motion:reduce){.n-acha:after{display:none}}</style>'));
+    '@media (prefers-reduced-motion:reduce){.n-acha:after{display:none}#natal-selo.ve{animation:none}}</style>'));
 
   // ===== os 6 lugares =====
   var b=faz('<button type="button" class="n-acha" aria-label="Uma carta fechada"><img src="'+P+'env-mini.webp?v=1" alt="" width="280" height="188"></button>');
@@ -112,13 +115,17 @@
     N.pecas(capa).then(function(){ if(!vivo) return; clearTimeout(demora); h.classList.add('natal-roda'); N.abre(capa,function(){ return vivo; },function(){ tira(620); }); setTimeout(function(){ tira(260); },5000); },function(){ tira(260); });
   });
 
-  // ===== aviso para quem chegou agora (uma vez por visita, até achar) =====
-  var av=null, someAviso=function(){ if(av) av.classList.remove('ve'); };
+  // ===== aviso: em toda visita, até achar. O balão fica 15 s e vira um lacre no canto, que mostra o aviso de novo ao tocar =====
+  var av=null, selo=null, tAv, someAviso=function(){ clearTimeout(tAv); if(av) av.classList.remove('ve'); if(selo) selo.classList.remove('ve'); };
   (function(){
-    var ja=false; try{ ja=sessionStorage.getItem('natal-aviso')==='1'; }catch(e){} if(E.a || (ja && !forca)) return;
+    if(E.a) return;
     av=faz('<button type="button" id="natal-aviso"><img src="'+P+'lacre.webp?v=1" alt="" width="260" height="260"><span>Se você procurar bem, vai achar um presente do Papai Noel.</span></button>');
-    av.addEventListener('click',someAviso); document.body.appendChild(av);
+    selo=faz('<button type="button" id="natal-selo" aria-label="Aviso do Papai Noel"><img src="'+P+'lacre.webp?v=1" alt="" width="260" height="260"></button>');
+    var recolhe=function(){ clearTimeout(tAv); av.classList.remove('ve'); if(!E.a) selo.classList.add('ve'); };
+    var abre=function(ms){ selo.classList.remove('ve'); av.classList.add('ve'); clearTimeout(tAv); tAv=setTimeout(recolhe,ms); };
+    av.addEventListener('click',recolhe); selo.addEventListener('click',function(){ abre(8000); conta('AbriuAviso'); });
+    document.body.appendChild(av); document.body.appendChild(selo);
     var espera=setInterval(function(){ if($('#natal-capa') || document.hidden) return; clearInterval(espera);
-      setTimeout(function(){ if(E.a) return; av.classList.add('ve'); try{ sessionStorage.setItem('natal-aviso','1'); }catch(e){} setTimeout(someAviso,9000); },1500); },250);
+      setTimeout(function(){ if(!E.a) abre(15000); },1500); },250);
   })();
 })();
