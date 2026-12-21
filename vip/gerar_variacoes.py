@@ -170,8 +170,8 @@ def faixa(imgs, dur=40, volta=False, trancada=False):
     cls = 'faixa' + (' volta' if volta else '') + (' trancada' if trancada else '')
     return f'<div class="{cls}" style="--dur:{dur}s" aria-hidden="true"><div class="faixa-trilho">{rep}{rep}</div></div>'
 
-D = lambda ns: [f'desktop/400/{n}.webp?v={"wm4" if n in ("08","12","32") else "wm2"}' for n in ns]
-F = lambda ns: [f'filmes/desktop/400/{n}.webp?v=wm2' for n in ns]
+D = lambda ns: [f'desktop/400/{n}.webp?v=lg1' for n in ns]
+F = lambda ns: [f'filmes/desktop/400/{n}.webp?v=lg1' for n in ns]
 CADEADO = ('<svg viewBox="0 0 50 58" fill="none" aria-hidden="true"><rect x="3" y="24" width="44" height="31" rx="7" fill="#d9b878"/>'
            '<path d="M12 24v-8a13 13 0 0 1 26 0v8" stroke="#d9b878" stroke-width="6"/><circle cx="25" cy="38" r="4.5" fill="#0a1020"/></svg>')
 
@@ -227,10 +227,10 @@ OFERTA_CARTA = f'''
       <h3 class="o2-nome">Acesso VIP VESPRO™</h3>
       <p class="o2-sub">Tudo o que a gente já pintou e tudo o que ainda vai pintar.</p>
       <div class="o2-thumbs" aria-hidden="true">
-        <img src="../assets/desktop/400/30.webp?v=wm2" alt="" width="400" height="225" loading="lazy">
+        <img src="../assets/desktop/400/30.webp?v=lg1" alt="" width="400" height="225" loading="lazy">
         <img src="../assets/membros/shadows-1.webp" alt="" width="400" height="225" loading="lazy">
         <img src="../assets/membros/sporting-1.webp" alt="" width="400" height="225" loading="lazy">
-        <img src="../assets/filmes/desktop/400/01.webp?v=wm2" alt="" width="400" height="225" loading="lazy">
+        <img src="../assets/filmes/desktop/400/01.webp?v=lg1" alt="" width="400" height="225" loading="lazy">
         <span>600+</span>
       </div>
       <p class="o2-qtd">600+ pinturas a óleo impasto</p>
@@ -284,7 +284,7 @@ CARTA = f'''
     <p>Você já passou por vários anúncios nossos. Talvez tenha parado em algum, olhado as pinturas, pensado <i>"isso fica bonito no notebook"</i> e seguido o dia.</p>
     <p>Talvez você até tenha comprado uma coleção. Se comprou, ela provavelmente está aí na sua tela agora, e isso deixa a gente feliz de verdade.</p>
     <p>Mas tem uma coisa que pouca gente sabe: <b>o que aparece nos anúncios é só um pedaço do que a gente pinta.</b></p>
-    <figure><img src="../assets/filmes/desktop/800/01.webp?v=wm2" alt="" loading="lazy" width="800" height="450"><figcaption>Movies: 80 cenas de filmes e séries</figcaption></figure>
+    <figure><img src="../assets/filmes/desktop/800/01.webp?v=lg1" alt="" loading="lazy" width="800" height="450"><figcaption>Movies: 80 cenas de filmes e séries</figcaption></figure>
     <p>Hoje são cinco coleções. A Signature, com 150 pinturas. A Shadows, com mais de 200 em preto e branco. A Sporting, de esporte. A Movies, com cenas de filmes e séries. E a Exclusive Expansion, com <b>mais de 200 pinturas que a gente nunca colocou no site nem em anúncio nenhum.</b> De propósito.</p>
     <p class="destaque">Então a gente resolveu abrir tudo para quem já conhece a marca.</p>
     <p>Chama Acesso VIP. Funciona assim:</p>
@@ -321,7 +321,7 @@ DIRETA = f'''
       <div><img src="../assets/acervo/polo-nuvem-400.webp" alt="" width="400" height="225"><span>Signature<i>150</i></span></div>
       <div><img src="../assets/membros/shadows-1.webp" alt="" width="400" height="225"><span>Shadows<i>200+</i></span></div>
       <div><img src="../assets/membros/sporting-1.webp" alt="" width="400" height="225"><span>Sporting<i>30+</i></span></div>
-      <div><img src="../assets/filmes/desktop/400/01.webp?v=wm2" alt="" width="400" height="225"><span>Movies<i>80</i></span></div>
+      <div><img src="../assets/filmes/desktop/400/01.webp?v=lg1" alt="" width="400" height="225"><span>Movies<i>80</i></span></div>
       <div class="borra"><img src="../assets/acervo/no-risk-no-story-400.webp" alt="" width="400" height="223"><span>Exclusivas<i>200+</i></span></div>
       <div class="prox"><span>Próximas<i>incluídas</i></span></div>
     </div>
