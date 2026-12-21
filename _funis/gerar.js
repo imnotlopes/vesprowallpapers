@@ -117,6 +117,10 @@ function gerar(slug, t) {
   const sobras = ['Essencial', '75 wallpapers', '75 artes', '75 pinturas', 'pay.wiapy.com'].filter(s => html.includes(s) && !(s === 'pay.wiapy.com' && Object.values(t.checkout).some(Boolean)));
   if (sobras.length) console.warn(`[${slug}] atenção, ainda aparece: ${sobras.join(', ')}`);
 
+  // Neve de Natal (assets/natal/neve.js, some sozinha depois de 27/12). Se o index já tiver a neve dele, o arquivo não faz nada.
+  const neve = '<script defer src="../assets/natal/neve.js?v=2"></script>\n';
+  if (!html.includes('assets/natal/neve.js')) html = html.replace(/\n<\/head>/, '\n' + neve + '</head>');
+
   const dir = path.join(raiz, slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);

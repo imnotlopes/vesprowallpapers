@@ -1,12 +1,10 @@
-/* Neve pintada de Natal nas páginas da VESPRO BR que não têm neve própria.
-   A página principal, a /carta/ e a /presente/ já têm a delas: lá este arquivo não é usado.
-   Só roda em página em português (a área worldwide em inglês, gerada da /membros/, fica sem).
+/* Neve pintada de Natal nas páginas da VESPRO que não têm neve própria (Brasil e os outros países).
+   A página principal do Brasil, a /carta/ e a /presente/ já têm a delas: lá este arquivo não é usado.
+   O mesmo arquivo vai em assets/natal/ da landing em inglês e da landing za: mudou aqui, copie para lá.
    Some sozinha depois de FIM. Pasta com 1 ano de cache: mudou algo aqui, troque o ?v= nas páginas. */
 (function(){
   var FIM=Date.parse('2026-12-27T23:59:59-03:00');
-  var h=document.documentElement;
-  if(Date.now()>FIM || !/^pt/i.test(h.lang||'') || document.getElementById('vespro-neve')) return;
-  if(/^members\./.test(location.hostname) || /^\/members(\/|$)/.test(location.pathname)) return;
+  if(Date.now()>FIM || document.getElementById('vespro-neve') || document.getElementById('natal-neve')) return;
   if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   if(!window.requestAnimationFrame) return;
   var c=document.createElement('canvas'); if(!c.getContext) return;
