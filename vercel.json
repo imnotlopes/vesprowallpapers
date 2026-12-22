@@ -49,6 +49,18 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "links.vesprowallpapers.com"
+        }
+      ],
+      "destination": "/world/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
