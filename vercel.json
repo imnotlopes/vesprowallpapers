@@ -34,6 +34,17 @@
       "permanent": false
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "links.vesprowallpapers.com"
+        }
+      ],
+      "destination": "/world/",
+      "permanent": false
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/fuja/",
       "permanent": false
@@ -47,18 +58,6 @@
       "source": "/sitemap(.*).xml",
       "destination": "/fuja/",
       "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "links.vesprowallpapers.com"
-        }
-      ],
-      "destination": "/world/index.html"
     }
   ],
   "headers": [
