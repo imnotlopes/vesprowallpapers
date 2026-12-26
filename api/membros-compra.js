@@ -76,6 +76,19 @@ function ler(payload) {
   return r;
 }
 
+// Hotmart (webhook 2.0.0): o "id" do aviso muda a cada evento, então o pedido é a transação (HP...),
+// que é a mesma na aprovação e no reembolso. Cada order bump chega num aviso próprio, com o nome do produto dele.
+function lerHotmart(payload) {
+  const d = (payload && payload.data) || {}, c = d.purchase || {}, evento = String((payload && payload.event) || "").toUpperCase();
+  const status = /^PURCHASE_(APPROVED|COMPLETE)$/.test(evento) ? "approved" : /^PURCHASE_(REFUNDED|CHARGEBACK)$/.test(evento) ? "refunded" : "pendente"; // recusado, boleto, disputa em análise: não mexe no acesso (o aviso fica em "eventos")
+  const valor = Number((c.price || c.full_price || {}).value);
+  return {
+    email: String((d.buyer && d.buyer.email) || "").trim().toLowerCase(),
+    pedido: String(c.transaction || ""), valor: isNaN(valor) ? null : valor, status: [status],
+    produtos: [String((d.product && d.product.name) || "")].filter(Boolean)
+  };
+}
+
 function colecoesDe(textos, mapaCodigos) {
   const cols = new Set(), achados = [];
   for (const t of textos) {
@@ -148,7 +161,7 @@ module.exports = async (req, res) => {
 
   let resultado = "";
   try {
-    const d = ler(payload);
+    const d = plataforma === "hotmart" ? lerHotmart(payload) : ler(payload);
     if (CENTAVOS[plataforma] && d.valor != null) d.valor = d.valor / 100;
     const status = d.status.join(" ").replace(/un.?paid|not.?paid|n[aã]o.?pago/gi, "pendente");
     const produtos = await supa("produtos?select=codigo,colecoes");
@@ -209,5 +222,5 @@ module.exports = async (req, res) => {
   // Sempre responde 200 para a plataforma não ficar reenviando; o que deu errado fica em "eventos".
   return res.status(200).json({ ok: true, resultado });
 };
-module.exports._teste = { ler, colecoesDe };
+module.exports._teste = { ler, lerHotmart, colecoesDe };
 module.exports._lojou = { lojouApi, colecoesDe, supa, LOJA };
