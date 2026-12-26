@@ -30,9 +30,14 @@ const casos = [
   let ruim = 0;
   for (const [ev, st, nome, valor, esperado] of casos) {
     chamadas.length = 0; let saida; const res = { status() { return this; }, json(j) { saida = j; return this; }, end() {} };
-    await rota({ method: "POST", query: { plataforma: "hotmart", chave: "teste" }, body: aviso(ev, st, nome, "HP123", valor) }, res);
+    await rota({ method: "POST", query: { hotmart: "teste" }, body: aviso(ev, st, nome, "HP123", valor) }, res);
     const g = chamadas.find((c) => /^compras/.test(c[1])), ok = saida.resultado.startsWith(esperado) && (!/^(liberado|reembolso)/.test(esperado) || (g && (g[0] === "PATCH" ? /pedido=eq\.HP123/.test(g[1]) : g[2].pedido === "HP123" && g[2].valor === valor && g[2].email === "cliente@exemplo.it" && g[2].loja === "ww")));
     if (!ok) ruim++; console.log(ok ? "ok  " : "ERRO", ev, "|", nome, "->", saida.resultado);
+  }
+  for (const [q, codigo] of [[{ hotmart: "errada" }, 401], [{ hotmart: "" }, 401], [{ plataforma: "hotmart", "amp;chave": "teste" }, 401], [{ plataforma: "hotmart", chave: "teste" }, 200], [{ plataforma: "wiapy", chave: "errada" }, 401], [{ plataforma: "wiapy", chave: "teste" }, 200]]) {
+    let c; const res = { status(n) { c = n; return this; }, json() { return this; }, end() {} };
+    await rota({ method: "POST", query: q, body: {} }, res);
+    if (c !== codigo) ruim++; console.log(c === codigo ? "ok  " : "ERRO", "acesso", JSON.stringify(q), "->", c);
   }
   console.log(ruim ? ruim + " com erro" : "todos certos"); process.exit(ruim ? 1 : 0);
 })();

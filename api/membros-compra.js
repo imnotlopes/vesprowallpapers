@@ -11,7 +11,7 @@
                                        https://vesprowallpapers.vercel.app/api/membros-compra?plataforma=kashpay&chave=SUA_CHAVE
        (Integrações > Webhooks, eventos order.paid, order.refunded e order.chargeback. Valor em centavos;
         cada oferta comprada vem em data.offers[] com o nome, e o nome diz qual coleção liberar.)
-     Hotmart (área worldwide, depois): ...?plataforma=hotmart&chave=SUA_CHAVE
+     Hotmart (área worldwide, Itália): .../api/membros-compra?hotmart=SUA_CHAVE  (um parâmetro só: a Hotmart troca o "&" da URL por "&amp;")
    Variáveis na Vercel: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, MEMBROS_WEBHOOK_KEY.
 
    Cada plataforma manda o aviso num formato diferente. Por isso a função procura
@@ -146,9 +146,10 @@ module.exports = async (req, res) => {
   if (req.method === "GET") return res.status(200).json({ ok: true, servico: "membros-compra" });
   if (req.method !== "POST") return res.status(405).end();
 
-  const plataforma = String(req.query.plataforma || "wiapy").toLowerCase();
+  const daHotmart = req.query.hotmart != null; // ?hotmart=CHAVE
+  const plataforma = daHotmart ? "hotmart" : String(req.query.plataforma || "wiapy").toLowerCase();
   const segredo = process.env.MEMBROS_WEBHOOK_KEY || "";
-  const comSenha = !!segredo && (req.query.chave || "") === segredo;
+  const comSenha = !!segredo && ((daHotmart ? req.query.hotmart : req.query.chave) || "") === segredo;
   // Lojou: o painel exige um webhook por produto, então o endereço vai SEM senha.
   // Nesse caso só libera o que a API da Lojou confirmar (pedido aprovado, mesmo e-mail, produto do pedido).
   const lojouSemSenha = !comSenha && plataforma === "lojou";
