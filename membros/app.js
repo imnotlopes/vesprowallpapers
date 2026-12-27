@@ -301,7 +301,7 @@
       '<button class="btn" type="submit"' + (st.ocupado ? " disabled" : "") + ">" + esc(st.ocupado ? t("entrando") : t("entrar")) + "</button>" +
       (st.erro ? '<p class="erro">' + st.erro + "</p>" : "") + "</form>";
     return '<div class="login">' + idiomasHtml() + '<div class="login-box">' +
-      '<img class="logo" src="' + A + 'logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">' +
+      '<img class="logo" src="' + A + 'logo/vespro-nova.webp" alt="VESPRO" width="480" height="157">' +
       '<span class="eyebrow">' + esc(t("area")) + "</span>" +
       "<h1>" + t("login_titulo") + '</h1><p class="sub">' + esc(t("login_sub")) + "</p>" + form +
       '<p class="rodape">' + esc(t("ajuda")) + ' <a href="mailto:' + esc(C.suporte.email) + '">' + esc(C.suporte.email) + "</a></p></div></div>";
@@ -310,8 +310,7 @@
   function topo(r) {
     var movTem = tem("movies");
     return '<header class="topo"><div class="wrap" style="position:relative"><div class="topo-linha">' +
-      '<img class="logo" src="' + A + 'logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">' +
-      '<div class="marca">VESPRO<small>' + esc(t("area")) + "</small></div>" +
+      '<div class="marca"><img class="logo" src="' + A + 'logo/vespro-nova.webp" alt="VESPRO" width="480" height="157"><small>' + esc(t("area")) + "</small></div>" +
       '<div class="dir">' + idiomasHtml() + '<button class="sair" type="button" data-acao="sair">' + esc(t("sair")) + "</button></div></div>" +
       '<nav class="abas" aria-label="VESPRO">' +
       '<a href="#/"' + (r.u === "wallpapers" ? ' aria-current="page"' : "") + ">" + esc(t("tab_wallpapers")) + "</a>" +

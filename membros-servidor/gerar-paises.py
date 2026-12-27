@@ -28,7 +28,7 @@ PAISES = {
 
 ARQUIVOS = ["index.html", "app.js", "textos.js"]
 SEMPRE = [  # imagens e fontes que a página usa fora do config
-    "logo/vespro-logo-240.webp", "logo/favicon-32.png", "logo/apple-touch-icon.png",
+    "logo/vespro-nova.webp", "logo/favicon-32.png", "logo/apple-touch-icon.png",
     "fonts/inter-latin.woff2", "fonts/instrument-serif-italic-latin.woff2",
     "tex/impasto-navy.webp", "tex/impasto-shade-soft.webp",
 ]

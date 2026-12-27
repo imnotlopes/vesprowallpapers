@@ -38,7 +38,7 @@ function gerar(slug, t) {
   troca('<!doctype html>\n', `<!doctype html>\n<!-- GERADO por _funis/gerar.js a partir do index.html. Não edite aqui: mude _funis/temas.js e rode "node _funis/gerar.js". -->\n`);
 
   // Caminhos: a página fica uma pasta abaixo da raiz
-  troca('href="favicon.ico"', 'href="../favicon.ico"');
+  troca('href="favicon.ico?v=lg2"', 'href="../favicon.ico?v=lg2"');
   troca(/(^|[\s"'(,])assets\//g, '$1../assets/');
   // Artes próprias do tema: mesma estrutura de pastas e mesmos nomes de arquivo, dentro de assets/<pasta>/
   if (t.pastaArtes) troca(/\.\.\/assets\/(desktop|celular)\//g, `../assets/${t.pastaArtes}/$1/`);

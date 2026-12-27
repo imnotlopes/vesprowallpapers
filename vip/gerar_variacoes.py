@@ -23,7 +23,7 @@ clientes = bloco('<!-- 6. CLIENTES -->', '<!-- 7. COMO FUNCIONA -->')
 passos = bloco('<!-- 7. COMO FUNCIONA -->', '<!-- 8. OFERTA -->')
 conta = bloco('<!-- 3. A CONTA -->', '<!-- 4. POR QUE VIP -->')
 
-LOGO = '<img class="logo" src="../assets/logo/vespro-logo-240.webp" alt="VESPRO" width="240" height="212">'
+LOGO = '<img class="logo" src="../assets/logo/vespro-nova.webp" alt="VESPRO" width="480" height="157">'
 PRECO = '''<div class="precobox">
       <div class="off so-promo"><b data-off-num>61%</b><span>OFF</span></div>
       <div class="val">
@@ -50,7 +50,7 @@ CSS_EXTRA = '''
 .carta li{position:relative;padding:0 0 10px 24px;font-size:16px;line-height:1.55;color:#e4e7ec}
 .carta li:before{content:"✦";position:absolute;left:0;color:var(--gold)}
 .assina{border-top:1px dashed rgba(255,255,255,.18);padding-top:16px;margin-top:6px;display:flex;align-items:center;gap:14px}
-.assina img{width:54px}
+.assina img{width:88px;flex:none}
 .assina b{display:block;font-size:15px}.assina span{font-size:13px;color:var(--muted)}
 .carta .ps{font-size:15px;color:#cfd3d8;margin:18px 0 0}
 .carta .ps b{color:var(--gold2)}
@@ -76,7 +76,7 @@ CSS_EXTRA = '''
 .hero.curta h1{font-size:38px}
 @media (min-width:960px){
   .hero.carta-topo,.hero.curta{display:block;text-align:center;max-width:760px;margin:0 auto}
-  .hero.carta-topo .logo,.hero.curta .logo{margin:0 auto 14px}
+  .hero.carta-topo .logo,.hero.curta .logo{margin:0 auto 20px}
   .hero.carta-topo .lead,.hero.curta .lead{margin:0 auto 6px}
   .carta{max-width:680px;margin-left:auto;margin-right:auto;padding:40px 46px 34px}
   .carta p{font-size:18px}
@@ -318,11 +318,11 @@ DIRETA = f'''
     <a class="btn" data-checkout data-local="topo" href="https://pay.wiapy.com/iTRVTC0ukQ3V">QUERO O ACESSO VIP</a>
     <p class="seguro"><span class="so-promo">Só até <b data-fim>sexta, 25/12, às 23h59</b> · </span>acesso na hora · 7 dias de garantia</p>
     <div class="mini-grade" aria-hidden="true">
-      <div><img src="../assets/acervo/polo-nuvem-400.webp" alt="" width="400" height="225"><span>Signature<i>150</i></span></div>
+      <div><img src="../assets/acervo/polo-nuvem-400.webp?v=lg2" alt="" width="400" height="225"><span>Signature<i>150</i></span></div>
       <div><img src="../assets/membros/shadows-1.webp" alt="" width="400" height="225"><span>Shadows<i>200+</i></span></div>
       <div><img src="../assets/membros/sporting-1.webp" alt="" width="400" height="225"><span>Sporting<i>30+</i></span></div>
       <div><img src="../assets/filmes/desktop/400/01.webp?v=lg1" alt="" width="400" height="225"><span>Movies<i>80</i></span></div>
-      <div class="borra"><img src="../assets/acervo/no-risk-no-story-400.webp" alt="" width="400" height="223"><span>Exclusivas<i>200+</i></span></div>
+      <div class="borra"><img src="../assets/acervo/no-risk-no-story-400.webp?v=lg2" alt="" width="400" height="223"><span>Exclusivas<i>200+</i></span></div>
       <div class="prox"><span>Próximas<i>incluídas</i></span></div>
     </div>
   </div>
