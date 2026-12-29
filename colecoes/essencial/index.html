@@ -240,6 +240,32 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
 <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
 <script defer src="../../assets/natal/neve.js?v=2"></script>
 <!-- Trackify: visitas, mapa de calor e jornada --><script async src="https://rastreamento-proprio.lopezads.workers.dev/u.js" data-links="checkout"></script><!-- /Trackify -->
+<!-- Medição: Google Analytics -->
+<script>
+(function(){
+  if (!/(^|\.)vesprowallpapers\.com$/.test(location.hostname)) return;
+  var ID = 'G-FTQ7W12HN7', MOEDA = 'BRL', OK = /^(utm_\w+|gclid|gbraid|wbraid|fbclid|ttclid|src|sck)$/;
+  // só os parâmetros de campanha seguem para o Google
+  var limpa = function(u){ try { u = new URL(u); var q = new URLSearchParams(); u.searchParams.forEach(function(v, k){ if (OK.test(k)) q.append(k, v); }); q = q.toString(); return u.origin + u.pathname + (q ? '?' + q : ''); } catch(e) { return ''; } };
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ID, { page_location: limpa(location.href), page_referrer: limpa(document.referrer) });
+    var baixa = function(){ setTimeout(function(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s); }, 1500); };
+    if (document.readyState === 'complete') baixa(); else window.addEventListener('load', baixa);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-checkout]');
+    if (!a || !/^https?:/i.test(a.getAttribute('href') || '')) return;
+    var v = parseFloat(a.getAttribute('data-value')), nome = a.getAttribute('data-name') || a.getAttribute('data-local') || document.title;
+    var d = { send_to: ID, items: [{ item_name: nome }], transport_type: 'beacon' };
+    if (MOEDA && !isNaN(v)) { d.value = v; d.currency = MOEDA; d.items[0].price = v; }
+    gtag('event', 'begin_checkout', d);
+  });
+})();
+</script>
+<!-- /Medição -->
 </head>
 <body>
 

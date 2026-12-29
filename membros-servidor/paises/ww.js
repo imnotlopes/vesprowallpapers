@@ -21,7 +21,7 @@ Object.assign(window.MEMBROS, {
   },
 
   metaPixelId: "",         // a decidir (pixel da marca ou o da África)
-  clarityId: "",
+  clarityId: "yyby7xt2qu",
 
   gatewayPadrao: "stripe",
   gateways: {
