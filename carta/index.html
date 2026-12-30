@@ -16,19 +16,19 @@
 <meta name="theme-color" content="#060a10">
 
 <!-- ===================== CONFIGURAÇÃO =====================
-     Presente secreto de Natal, página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 29,90.
+     Carta de Ano Novo (era o presente secreto de Natal), página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 29,90.
      A dos COMPRADORES (também R$ 29,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.
      Anúncio -> esta página (carta + código) -> checkout do Acesso VIP de preço cheio, onde a pessoa cola o código.
      Depois de "fim" a página mostra sozinha "Esta carta já fechou". O cupom na Wiapy precisa ser tirado à mão no mesmo horário.
      Teste no computador: /carta/?teste=fechada mostra a carta fechada (só funciona em localhost). -->
 <script>
 window.PRESENTE = {
-  codigo: "NOELVESPRO",
+  codigo: "VIRADAVESPRO",
   cheio: "37,90", preco: "29,90",
   checkout: "https://pay.wiapy.com/iTRVTC0ukQ3V",
   nome: "Acesso VIP VESPRO (Presente Engajados)", funil: "presente-engajados",
   depois: "../vip/",
-  fim: "2026-12-27T23:59:59-03:00",
+  fim: "2027-01-04T23:59:59-03:00",
   metaPixelId: "1781303226340709",
   clarityId: "yyc0uitibt"
 };
@@ -134,7 +134,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .papel p{text-wrap:balance;font-size:16.5px;line-height:1.5;margin:0 0 12px;font-weight:450}
 .codigo{border:2px dashed #a87a2c;border-radius:12px;background:rgba(255,252,244,.72);padding:14px 10px 12px;margin:16px 0}
 .codigo b span{display:inline-block}
-.codigo b{display:block;font-size:27px;font-weight:800;letter-spacing:2px;line-height:1.1;margin-bottom:10px;-webkit-user-select:all;user-select:all}
+.codigo b{display:block;font-size:clamp(19px,6.4vw,27px);font-weight:800;letter-spacing:1px;white-space:nowrap;line-height:1.1;margin-bottom:10px;-webkit-user-select:all;user-select:all}
 .copiar{border:0;border-radius:9px;background:#dcb873 url(../assets/tex/impasto-shade-soft.webp) 0 0/240px;background-blend-mode:soft-light;color:var(--tinta);font:600 15px Inter,system-ui,sans-serif;padding:12px 22px;cursor:pointer;min-width:190px}
 .copiar.ok{background:#1e6b45;color:#fff}
 .papel .btn{background-color:#14284f;color:#fff}
@@ -217,7 +217,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
 <header class="topo">
   <img class="logo" src="../assets/presente/vespro-logo-nova.webp" alt="VESPRO" width="520" height="170">
   <div class="chamada vivo">
-    <h1>O Papai Noel da VESPRO™ <span class="serif">lembrou de você.</span></h1>
+    <h1>A VESPRO™ guardou <span class="serif">um presente de Ano Novo para você.</span></h1>
     <p>Tem um presente aqui dentro. Toca no lacre para abrir.</p>
   </div>
 </header>
@@ -229,13 +229,13 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       <h2 class="serif">A gente já se conhece.</h2>
       <p>Você já viu nossas pinturas passarem por aí. Talvez até tenha uma na sua tela agora.</p>
       <p>Por isso esta carta chegou até você, e não está na nossa página de vendas. O presente é este código:</p>
-      <div class="codigo"><b data-codigo>NOELVESPRO</b><button class="copiar" type="button" data-copiar>Copiar código</button></div>
+      <div class="codigo"><b data-codigo>VIRADAVESPRO</b><button class="copiar" type="button" data-copiar>Copiar código</button></div>
       <p>Ele tira R$ 8 do Acesso VIP, que tem todas as nossas coleções.</p>
       <div class="valores"><s>R$ <span data-cheio>37,90</span></s><b>R$ <span data-preco id="valor">29,90</span></b></div>
       <p class="peq">Preço de pré-lançamento. Pagamento único, no Pix ou no cartão.</p>
       <a class="btn passa" data-checkout data-local="carta" href="https://pay.wiapy.com/iTRVTC0ukQ3V">Usar meu presente</a>
-      <p class="prazo">O código vale até domingo, 27/12, às 23h59.</p>
-      <p class="assina serif">Feliz Natal,<small>VESPRO™</small></p>
+      <p class="prazo">O código vale até segunda, 04/01, às 23h59.</p>
+      <p class="assina serif">Feliz 2027,<small>VESPRO™</small></p>
     </div></div></div>
     <button class="env" id="env" type="button" aria-label="Abrir a carta">
       <span class="tras"><img src="../assets/presente/env-tras.webp" alt="" width="1100" height="763"><i class="luz"></i><img class="aberta" src="../assets/presente/env-aberta.webp" alt="" width="1100" height="513"></span>
@@ -296,7 +296,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
   <!-- DEPOIS DO PRAZO -->
   <div class="acabou-so wrap">
     <h1>Esta carta <span class="serif">já fechou.</span></h1>
-    <p>O código valeu até 27/12. O Acesso VIP continua aberto por R$ <span data-cheio>37,90</span>.</p>
+    <p>O código valeu até 04/01. O Acesso VIP continua aberto por R$ <span data-cheio>37,90</span>.</p>
     <a class="btn" data-vip href="../vip/">Ver o Acesso VIP</a>
   </div>
 </main>
@@ -370,7 +370,7 @@ footer{text-align:center;color:#98a0ac;font-size:12px;padding:44px 0 34px}
       return c;
     };
     var lista=function(n,c,m,e){ var l=[]; while(n--) l.push(pingo(c,m,e)); return l; };
-    var brancos=lista(5,'#ffffff','#e9edf5','#aab6cc'), dourados=lista(5,'#fff0c2','#e0b45c','#8a5d1e').concat(lista(2,'#ffffff','#f3ead6','#c9b48c')).concat(lista(1,'#ff8b7c','#c8201c','#6d0b0b'));
+    var brancos=lista(5,'#fff8e6','#efe2c0','#b9a47a'), dourados=lista(5,'#fff0c2','#e0b45c','#8a5d1e').concat(lista(2,'#ffffff','#f3ead6','#c9b48c'));
     var mede=function(){ W=innerWidth; H=innerHeight; [A,B].forEach(function(c){ c.width=W*R; c.height=H*R; c.getContext('2d').setTransform(R,0,0,R,0,0); }); };
     mede(); addEventListener('resize',function(){ if(innerWidth!==W||Math.abs(innerHeight-H)>160) mede(); });
     var floco=function(alto){ var z=sorte(); return {x:sorte()*W,y:alto?-20:sorte()*H,z:z,s:3+z*z*11,v:16+z*42,f:sorte()*6.28,i:brancos[sorte()*brancos.length|0],o:.22+z*.5}; };

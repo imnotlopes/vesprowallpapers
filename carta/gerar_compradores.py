@@ -8,16 +8,16 @@ TROCAS = [
  ("página dos ENGAJADOS (conhecem a marca e ainda não compraram): R$ 29,90.\n     A dos COMPRADORES (também R$ 29,90) é /presente/, gerada desta por carta/gerar_compradores.py: rode de novo sempre que mudar aqui.",
   "página dos COMPRADORES: R$ 29,90.\n     ARQUIVO GERADO por carta/gerar_compradores.py a partir de /carta/ (engajados). Não edite aqui."),
  ("/carta/?teste=fechada", "/presente/?teste=fechada"),
- ('codigo: "NOELVESPRO"', 'codigo: "NOELDECASA"'),
+ ('codigo: "VIRADAVESPRO"', 'codigo: "VIRADADECASA"'),
  ("(Presente Engajados)", "(Presente Compradores)"),
  ('funil: "presente-engajados"', 'funil: "presente-compradores"'),
  # textos
  ("A gente já se conhece.", "Agora é a nossa vez."),
  ("<p>Você já viu nossas pinturas passarem por aí. Talvez até tenha uma na sua tela agora.</p>",
-  "<p>Você já comprou com a gente. Neste Natal, quem dá o presente é a VESPRO™.</p>"),
+  "<p>Você já comprou com a gente. Neste Ano Novo, quem dá o presente é a VESPRO™.</p>"),
  ("<p>Por isso esta carta chegou até você, e não está na nossa página de vendas. O presente é este código:</p>",
   "<p>Este código é só para quem já é cliente, e não está na nossa página de vendas:</p>"),
- ("<b data-codigo>NOELVESPRO</b>", "<b data-codigo>NOELDECASA</b>"),
+ ("<b data-codigo>VIRADAVESPRO</b>", "<b data-codigo>VIRADADECASA</b>"),
  ("<p>Ele tira R$ 8 do Acesso VIP, que tem todas as nossas coleções.</p>",
   "<p>Ele tira R$ 8 do Acesso VIP, que abre todas as coleções que faltam na sua área.</p>"),
  ('<li><b>Pague e entre</b>Na área de membros, com o mesmo <span class="junto">e-mail</span> da compra.</li>',
@@ -28,6 +28,6 @@ TROCAS = [
 for a, b in TROCAS:
     assert t.count(a) == 1, (t.count(a), a)
     t = t.replace(a, b)
-assert 'NOELVESPRO' not in t and t.count('29,90') == 4, t.count('29,90')
+assert 'VIRADAVESPRO' not in t and t.count('29,90') == 4, t.count('29,90')
 open(os.path.join(R, 'presente', 'index.html'), 'w', encoding='utf-8', newline='').write(t)
 print('gerado: presente/index.html')
