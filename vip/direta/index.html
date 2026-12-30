@@ -22,9 +22,9 @@
 window.VIP = {
   separado: "72,50",   // soma das coleções compradas separadas (Signature 21,90 + Shadows 14,90 + Sporting 14,90 + Movies 12,90 + Expansão 7,90)
   normal: { preco: "37,90", link: "https://pay.wiapy.com/iTRVTC0ukQ3V" },            // Acesso VIP · preço de sempre
-  promo:  { preco: "27,90", link: "https://pay.wiapy.com/E6HDueXFPGmv",   // Ano Novo VESPRO, ligada até 01/01. Para desligar: link ""
-            nome: "Ano Novo VESPRO", off: "61% OFF",
-            fim: "2027-01-01T23:59:59-03:00", fimTexto: "sexta, 01/01, às 23h59" },
+  promo:  { preco: "27,90", link: "",   // DESLIGADA: no Natal o R$ 27,90 só existe na carta de /presente/ (cupom). Para religar: https://pay.wiapy.com/E6HDueXFPGmv
+            nome: "Natal VESPRO", off: "61% OFF",
+            fim: "2026-12-25T23:59:59-03:00", fimTexto: "sexta, 25/12, às 23h59" },
   metaPixelId: "1781303226340709",
   clarityId: "yyc0uitibt"
 };
@@ -87,7 +87,7 @@ section{margin-top:56px}
 .precobox{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 16px}
 .off{flex:none;width:86px;height:86px;border-radius:50%;background:var(--gold);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font-weight:800;line-height:1}
 /* ===== Natal (só enquanto a promoção vale): fita com laço, neve nas laterais, sem selo de OFF ===== */
-.natal{display:none!important} /* Ano Novo: fita e neve de Natal escondidas; a animação vem de neve.js */
+html:not(.promo) .natal{display:none!important}
 .promo .off,.promo .o2-off{display:none!important}
 .natal-neve{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .natal-neve i{position:absolute;border-radius:50%;background:#fff;filter:blur(.5px)}
@@ -327,7 +327,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
   .o2-dir{border-top:0;margin-top:0;padding-top:0;border-left:1px solid rgba(255,255,255,.1);padding-left:40px}
 }
 </style>
-<script defer src="../../assets/natal/neve.js?v=4"></script>
+<script defer src="../../assets/natal/neve.js?v=2"></script>
 <!-- Trackify: visitas, mapa de calor e jornada --><script async src="https://rastreamento-proprio.lopezads.workers.dev/u.js" data-links="checkout"></script><!-- /Trackify -->
 <!-- Medição: Google Analytics -->
 <script>
@@ -358,7 +358,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
 </head>
 <body>
 
-<div class="topbar so-promo">✦ <span data-promo-nome>Ano Novo VESPRO</span>: Acesso VIP por R$ <span data-preco>27,90</span> · acaba em <b data-relogio-texto>--</b></div>
+<div class="topbar so-promo">✦ <span data-promo-nome>Natal VESPRO</span>: Acesso VIP por R$ <span data-preco>27,90</span> · acaba em <b data-relogio-texto>--</b></div>
 <div class="natal natal-neve" aria-hidden="true"></div>
 <div class="natal natal-fita" aria-hidden="true"><svg viewBox="0 0 150 130" aria-hidden="true"><defs><linearGradient id="natalg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e4b4"/><stop offset=".5" stop-color="#d4ae66"/><stop offset="1" stop-color="#9c7535"/></linearGradient></defs><path d="M75 62 C40 10 0 18 8 48 C14 72 50 70 75 62Z" fill="url(#natalg)"/><path d="M75 62 C110 10 150 18 142 48 C136 72 100 70 75 62Z" fill="url(#natalg)"/><path d="M70 66 L40 126 L56 118 L62 128 L78 70Z" fill="url(#natalg)"/><path d="M80 66 L110 126 L94 118 L88 128 L72 70Z" fill="url(#natalg)"/><ellipse cx="75" cy="63" rx="15" ry="13" fill="#e7c987" stroke="#9c7535" stroke-width="2"/></svg></div>
 <script>
@@ -377,7 +377,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
   <!-- TOPO -->
   <div class="hero curta">
     <img class="logo" src="../../assets/logo/vespro-nova.webp" alt="VESPRO" width="480" height="157">
-    <p class="tag so-promo" data-promo-nome>Ano Novo VESPRO</p>
+    <p class="tag so-promo" data-promo-nome>Natal VESPRO</p>
     <p class="kicker">Para quem já conhece a VESPRO™</p>
     <h1>Você já viu um pedaço. <span class="serif">Leva tudo.</span></h1>
     <div class="precobox">
@@ -389,7 +389,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
       </div>
     </div>
     <a class="btn" data-checkout data-local="topo" href="https://pay.wiapy.com/iTRVTC0ukQ3V">QUERO O ACESSO VIP</a>
-    <p class="seguro"><span class="so-promo">Só até <b data-fim>sexta, 01/01, às 23h59</b> · </span>acesso na hora · 7 dias de garantia</p>
+    <p class="seguro"><span class="so-promo">Só até <b data-fim>sexta, 25/12, às 23h59</b> · </span>acesso na hora · 7 dias de garantia</p>
     <div class="mini-grade" aria-hidden="true">
       <div><img src="../../assets/acervo/polo-nuvem-400.webp?v=lg2" alt="" width="400" height="225"><span>Signature<i>150</i></span></div>
       <div><img src="../../assets/membros/shadows-1.webp" alt="" width="400" height="225"><span>Shadows<i>200+</i></span></div>
@@ -443,7 +443,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
   
   <!-- 8. OFERTA -->
   <section class="oferta" id="oferta">
-    <span class="selo"><span class="so-promo">✦ <span data-promo-nome>Ano Novo VESPRO</span> ✦</span><span class="sem-promo-so">Acesso VIP</span></span>
+    <span class="selo"><span class="so-promo">✦ <span data-promo-nome>Natal VESPRO</span> ✦</span><span class="sem-promo-so">Acesso VIP</span></span>
     <h3 class="c-nome">Acesso VIP VESPRO™</h3>
     <p class="c-sub">Tudo o que a gente já fez e tudo o que ainda vai fazer.</p>
     <ul class="c-lista">
@@ -454,7 +454,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
       <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Pagamento único e acesso vitalício</span></li>
     </ul>
     <div class="so-promo">
-      <p class="fecha">Fecha <span data-fim>sexta, 01/01, às 23h59</span>. Depois volta para R$ <span data-normal>37,90</span>.</p>
+      <p class="fecha">Fecha <span data-fim>sexta, 25/12, às 23h59</span>. Depois volta para R$ <span data-normal>37,90</span>.</p>
       <div class="relogio" aria-label="Tempo que falta">
         <div><b data-r="d">0</b><span>dias</span></div><div><b data-r="h">00</b><span>horas</span></div><div><b data-r="m">00</b><span>min</span></div><div><b data-r="s">00</b><span>seg</span></div>
       </div>
@@ -474,7 +474,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
 
   <div class="porque estreito">
     <b>Por que tão barato?</b>
-    <span>Porque você já conhece a gente. Não precisamos gastar com anúncio para te apresentar a marca, e essa economia vira desconto para você.<span class="so-promo"> E é o Ano Novo VESPRO: esse preço vale só até <span data-fim>sexta, 01/01, às 23h59</span>.</span></span>
+    <span>Porque você já conhece a gente. Não precisamos gastar com anúncio para te apresentar a marca, e essa economia vira desconto para você.<span class="so-promo"> E é o Natal VESPRO: esse preço vale só até <span data-fim>sexta, 25/12, às 23h59</span>.</span></span>
   </div>
 
   
@@ -513,7 +513,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
 
 <div class="fixa" id="fixa">
   <div class="fixa-in">
-    <p><span class="so-promo"><span data-promo-nome>Ano Novo VESPRO</span> · acaba em <span data-relogio-texto>--</span></span><span class="sem-promo-so">Acesso VIP · pagamento único</span><b>R$ <span data-preco>27,90</span></b></p>
+    <p><span class="so-promo"><span data-promo-nome>Natal VESPRO</span> · acaba em <span data-relogio-texto>--</span></span><span class="sem-promo-so">Acesso VIP · pagamento único</span><b>R$ <span data-preco>27,90</span></b></p>
     <a class="btn" data-checkout data-local="barra" href="https://pay.wiapy.com/iTRVTC0ukQ3V">QUERO O VIP</a>
   </div>
 </div>
@@ -546,7 +546,7 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:40px 0 20px}
     cada('[data-checkout]',function(a){
       a.href=link;
       a.addEventListener('click',function(){
-        if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:num(v.preco),currency:'BRL',content_name:'Acesso VIP VESPRO'+(v.ativa?' (Ano Novo)':'')});
+        if(window.fbq) fbq('trackCustom','CliqueCheckout',{value:num(v.preco),currency:'BRL',content_name:'Acesso VIP VESPRO'+(v.ativa?' (Natal)':'')});
         if(window.clarity) clarity('event','clique_checkout_'+a.getAttribute('data-local'));
       });
     });

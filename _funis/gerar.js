@@ -118,7 +118,7 @@ function gerar(slug, t) {
   if (sobras.length) console.warn(`[${slug}] atenção, ainda aparece: ${sobras.join(', ')}`);
 
   // Neve de Natal (assets/natal/neve.js, some sozinha depois de 27/12). Se o index já tiver a neve dele, o arquivo não faz nada.
-  const neve = '<script defer src="../assets/natal/neve.js?v=4"></script>\n';
+  const neve = '<script defer src="../assets/natal/neve.js?v=2"></script>\n';
   if (!html.includes('assets/natal/neve.js')) html = html.replace(/\n<\/head>/, '\n' + neve + '</head>');
 
   const dir = path.join(raiz, slug);
