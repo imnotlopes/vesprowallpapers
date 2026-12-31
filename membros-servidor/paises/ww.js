@@ -10,7 +10,7 @@
 Object.assign(window.MEMBROS, {
   pais: "ww",              // compras com loja = 'ww' (Stripe, Lojou e Hotmart). A API também mostra as antigas 'za'.
   idiomaPadrao: "en",
-  idiomas: ["en", "es", "pt"],
+  idiomas: ["en", "es", "de", "fr", "it", "pt"],  // de, fr, it e o espanhol da Espanha: paises/ww-textos.js
   api: "/api/membros-entrar",
 
   // sem WhatsApp no mundo (pedido em 15/12/2026): só o e-mail de suporte e o Instagram

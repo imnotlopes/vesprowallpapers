@@ -45,6 +45,9 @@ def gerar(pais, info):
     for nome in ARQUIVOS:
         texto = open(os.path.join(origem, nome), encoding="utf-8").read()
         texto = texto.replace("/membros/", "/" + info["pasta"] + "/")  # scripts apontam para a pasta da área
+        so_daqui = os.path.join(AQUI, "paises", pais + "-textos.js")   # línguas que só esta área tem
+        if nome == "textos.js" and os.path.exists(so_daqui):
+            texto = texto.rstrip() + "\n" + open(so_daqui, encoding="utf-8").read()
         open(os.path.join(destino, nome), "w", encoding="utf-8").write(texto)
 
     base = open(os.path.join(origem, "config.js"), encoding="utf-8").read()

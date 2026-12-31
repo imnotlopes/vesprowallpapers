@@ -35,6 +35,9 @@
     var q = (qs.get("lang") || "").slice(0, 2).toLowerCase();
     if (ok.indexOf(q) >= 0) return q;
     var s = ler("vespro_lang"); if (s && ok.indexOf(s) >= 0) return s;
+    // primeira visita: a língua do navegador, se a área tiver (alemão no Chrome alemão, e assim por diante)
+    var nav = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < nav.length; i++) { var n = String(nav[i]).slice(0, 2).toLowerCase(); if (ok.indexOf(n) >= 0) return n; }
     return ok.indexOf(C.idiomaPadrao) >= 0 ? C.idiomaPadrao : (ok[0] || "pt"); // cada país abre no seu idioma
   }
   function trocarIdioma(l) {
@@ -67,7 +70,8 @@
   function num(s, lj) { if (s === "" || s == null) return NaN; s = String(s); lj = lj || loja(); return lj.decimal === "," ? parseFloat(s.replace(/\./g, "").replace(",", ".")) : parseFloat(s); }
   function fmt(n, lj) {
     lj = lj || loja();
-    var v = lj.decimal === "," ? n.toFixed(2).replace(".", ",") : (Math.round(n) === n && lj.moeda === "R" ? String(n) : n.toFixed(2));
+    var v = Math.round(n) === n && lj.moeda === "R" ? String(n) : n.toFixed(2);
+    if (lj.decimal === "," || L().decimal === ",") v = v.replace(".", ","); // vírgula onde a língua escreve assim
     return lj.moeda === "R" ? "R" + v : lj.moeda + " " + v;
   }
 
@@ -175,6 +179,11 @@
   };
   function idiomasHtml() {
     if (idiomas().length < 2) return "";
+    // muitas línguas não cabem em botões no celular: vira uma lista, com o nome de cada língua por extenso
+    if (idiomas().length > 3) {
+      return '<label class="idiomas lista"><span aria-hidden="true">' + esc(L().curto) + '</span><select data-acao="idioma" aria-label="' + esc(t("idioma")) + '">' +
+        idiomas().map(function (l) { return '<option value="' + l + '" lang="' + l + '"' + (l === st.lang ? " selected" : "") + ">" + esc(T[l].nome) + "</option>"; }).join("") + "</select></label>";
+    }
     return '<div class="idiomas" role="group" aria-label="' + esc(t("idioma")) + '">' +
       idiomas().map(function (l) {
         return '<button type="button" data-lang="' + l + '" aria-pressed="' + (l === st.lang) + '" title="' + esc(T[l].nome) + '">' + T[l].curto + "</button>";
@@ -244,7 +253,7 @@
     return '<div class="vip"><span class="estrela" aria-hidden="true">✦</span><div><b>' + esc(t("vip_titulo")) + "</b><span>" + esc(t("vip_texto")) + "</span></div></div>";
   }
   // próxima coleção com contador regressivo (config proxima.quando = data e hora de chegada, ISO com fuso)
-  var LOCALE = { pt: "pt-BR", en: "en-GB", es: "es-ES" };
+  var LOCALE = { pt: "pt-BR", en: "en-GB", es: "es-ES", de: "de-DE", fr: "fr-FR", it: "it-IT" };
   function contadorHtml(ate) {
     var s = Math.max(0, Math.floor((ate - Date.now()) / 1000));
     if (!s) return "<em>" + esc(t("proxima_chegou")) + "</em>";
@@ -255,7 +264,7 @@
     var p = C.proxima; if (!p || !p.ativa) return "";
     var ate = p.quando ? Date.parse(p.quando) : NaN, tem_ = !isNaN(ate);
     if (tem_ && Date.now() > ate + 86400000) return ""; // um dia depois da chegada o aviso some sozinho
-    var quando = tem_ ? new Date(ate).toLocaleDateString(LOCALE[st.lang] || "pt-BR", { day: "2-digit", month: "long", timeZone: "America/Sao_Paulo" }) : p.data;
+    var quando = tem_ ? new Date(ate).toLocaleDateString(LOCALE[st.lang] || "pt-BR", { day: st.lang === "pt" ? "2-digit" : "numeric", month: "long", timeZone: "America/Sao_Paulo" }) : p.data;
     return '<div class="ponte proxima">' + (p.capa ? img(p.capa, "") : '<span class="prox-ico" aria-hidden="true">✦</span>') +
       "<div><b>" + esc(t("proxima_selo")) + ": " + esc(p.nome || t("proxima_nome")) + (quando ? " · " + esc(quando) : "") + "</b>" +
       (tem_ ? '<span class="contador" data-ate="' + ate + '">' + contadorHtml(ate) + "</span>" : "") +
@@ -517,6 +526,7 @@
   });
   app.addEventListener("change", function (e) {
     if (e.target.id === "perfil") { st.perfil = e.target.value; return; }
+    if (e.target.getAttribute("data-acao") === "idioma") { trocarIdioma(e.target.value); return; }
     if (e.target.getAttribute("data-acao") === "perfil") {
       st.perfil = e.target.value; gravar("vespro_demo_perfil", st.perfil);
       st.dados = dadosDemo(); render();

@@ -39,6 +39,13 @@ a{color:inherit}
 .idiomas{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(0,0,0,.25)}
 .idiomas button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.6px;padding:6px 10px;border-radius:999px}
 .idiomas button[aria-pressed="true"]{background:var(--gold);color:#0b0f15}
+/* mais de 3 línguas: mostra a sigla e abre a lista do aparelho */
+.idiomas.lista{position:relative;align-items:center;min-height:40px;padding:0 30px 0 14px;cursor:pointer}
+.idiomas.lista span{color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.6px}
+.idiomas.lista:after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--gold);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.idiomas.lista select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+.idiomas.lista option{color:#111;background:#fff}
+.idiomas.lista:hover,.idiomas.lista:focus-within{border-color:var(--gold)}
 
 /* ---------- login ---------- */
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px 40px}
