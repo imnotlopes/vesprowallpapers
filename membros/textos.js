@@ -306,7 +306,7 @@ window.TEXTOS.pt.cols = {
   essencial: "75+ artes da coleção principal, para notebook e celular.",
   shadows: "Artes em preto e branco, feitas de luz e sombra.",
   sporting: "Carros, velocidade e esporte em pintura a óleo.",
-  exclusivas: "200+ artes que não são vendidas no site nem em lugar nenhum.",
+  exclusivas: "200+ wallpapers que não são vendidos no site nem em lugar nenhum.",
   movies: "Cenas de filmes e séries em pintura a óleo."
 };
 window.TEXTOS.pt.acervo_nome = "Acesso VIP VESPRO™";
@@ -315,7 +315,7 @@ window.TEXTOS.en.cols = {
   essencial: "75+ artworks from the main collection, for laptop and phone.",
   shadows: "Black and white artworks made of light and shadow.",
   sporting: "Cars, speed and sport in oil paint.",
-  exclusivas: "200+ artworks that are not sold on the site or anywhere else.",
+  exclusivas: "200+ wallpapers that are not sold on the site or anywhere else.",
   movies: "Film and series scenes in oil paint."
 };
 window.TEXTOS.en.acervo_nome = "VESPRO Complete Archive™";
@@ -324,7 +324,7 @@ window.TEXTOS.es.cols = {
   essencial: "75+ obras de la colección principal, para laptop y celular.",
   shadows: "Obras en blanco y negro, hechas de luz y sombra.",
   sporting: "Autos, velocidad y deporte en pintura al óleo.",
-  exclusivas: "200+ obras que no se venden en el sitio ni en ningún otro lugar.",
+  exclusivas: "200+ wallpapers que no se venden en el sitio ni en ningún otro lugar.",
   movies: "Escenas de películas y series en pintura al óleo."
 };
 window.TEXTOS.es.acervo_nome = "Acervo Completo VESPRO™";
