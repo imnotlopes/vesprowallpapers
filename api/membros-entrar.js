@@ -62,7 +62,8 @@ function liberar(req, res) {
 }
 
 /* Confere o e-mail no banco: { corpo, dados } ou { status, erro }. Também usada por membros-artes.js.
-   Toda tentativa errada fica em "acessos" (é a conta do limite); a entrada certa só é registrada com registrar = true. */
+   Toda tentativa errada fica em "acessos" (é a conta do limite); a entrada certa é registrada sempre com
+   registrar = true e, sem ele (galeria), só quando esse e-mail ainda não entrou por esse IP nas últimas 24 horas. */
 async function consultar(req, registrar) {
   let corpo = req.body;
   if (typeof corpo === "string") { try { corpo = JSON.parse(corpo); } catch (e) { corpo = {}; } }
@@ -84,7 +85,13 @@ async function consultar(req, registrar) {
   const dados = juntar(partes, pais);
   const encontrado = !!dados && (dados.acervo || Object.keys(dados.colecoes || {}).length > 0);
 
-  if (registrar || !encontrado) await supa("acessos", { method: "POST", body: JSON.stringify({ email, loja: pais, ip_hash: ipHash, agente, encontrado }) }).catch(() => {});
+  let anotar = registrar || !encontrado;
+  if (!anotar) {
+    const ontem = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const ja = await supa("acessos?select=id&encontrado=eq.true&ip_hash=eq." + ipHash + "&email=eq." + encodeURIComponent(email) + "&criado_em=gte." + encodeURIComponent(ontem) + "&limit=1").catch(() => []);
+    anotar = !(ja || []).length;
+  }
+  if (anotar) await supa("acessos", { method: "POST", body: JSON.stringify({ email, loja: pais, ip_hash: ipHash, agente, encontrado }) }).catch(() => {});
   return encontrado ? { corpo, dados } : { status: 404, erro: "nao_encontrado" };
 }
 
