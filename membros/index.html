@@ -355,7 +355,81 @@ footer p{margin:4px 0}
   .galeria::-webkit-scrollbar{display:none}
   .galeria img{scroll-snap-align:start;border-radius:12px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- galeria com download por pintura (body.nova: áreas com "apiArtes"), igual ao site da marca ---------- */
+.nova :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 0}
+.tela{display:flex;align-items:center;gap:11px;text-align:left;color:#fff;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 12px}
+.tela .ic{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(217,184,120,.14);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.tela .ic svg{width:19px;height:19px}
+.tela b{display:block;font-size:14px;line-height:1.25}
+.tela small{display:block;color:var(--muted);font-size:12px}
+.tela[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(90deg,rgba(217,184,120,.24),rgba(13,21,32,.6))}
+.tela[aria-pressed="true"] .ic{background:var(--gold);color:#0b0f15}
+.linha-sec{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.linha-sec a{font-size:13px;color:var(--muted);text-underline-offset:4px}
+.linha-sec a:hover{color:var(--gold)}
+.linha-sec + .sec-sub{margin:2px 0 0;font-size:14px}
+.artes{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:26px 16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.artes[data-de="celular"]{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.artes[data-de="ipad"]{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.artes[data-de="ultrawide"]{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.arte{display:block;width:100%;border:0;padding:0;background:none;text-align:left}
+.artes .foto{display:block;overflow:hidden;border-radius:12px;background:#0a0f17;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s;aspect-ratio:16/9}
+.artes[data-de="celular"] .foto{aspect-ratio:9/16}
+.artes[data-de="ipad"] .foto{aspect-ratio:3/4}
+.artes[data-de="ultrawide"] .foto{aspect-ratio:21/9}
+.arte .foto img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.arte .nome{display:block;margin-top:9px;font-size:14px;font-weight:500;line-height:1.35;color:#d6dae0;transition:color .2s}
+@media (hover:hover){.arte:hover .foto{box-shadow:0 0 0 1px var(--gold)}.arte:hover img{transform:scale(1.04)}.arte:hover .nome{color:#fff}}
+.arte:focus-visible{outline-offset:6px}
+.artes.espera .foto{animation:espera 1.4s ease-in-out infinite alternate}
+@keyframes espera{from{background:#0a0f17}to{background:#162131}}
+
+/* pintura aberta: grande e, ao lado (embaixo no celular), o nome e o download */
+.zoom{position:fixed;inset:0;z-index:60;background:#04070c;display:grid;grid-template-columns:minmax(0,1fr) 330px;animation:abre .18s ease-out}
+@keyframes abre{from{opacity:0}}
+.zoom .z-x{position:absolute;z-index:2;right:18px;top:18px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:#0d1520;padding:0}
+.zoom .z-meio{display:flex;align-items:center;justify-content:center;gap:18px;min-width:0;min-height:0;padding:24px 20px;touch-action:pan-y pinch-zoom}
+.zoom .z-quadro{--alt:calc(100vh - 48px);flex:0 1 auto;width:min(100%,calc(var(--alt)*var(--r,1.7778)));aspect-ratio:var(--r,1.7778);min-width:0;overflow:hidden;border-radius:10px;background:#0a0f17}
+.zoom .z-quadro img{width:100%;height:100%;object-fit:cover;-webkit-touch-callout:default}
+.zoom .chegando img{filter:blur(8px);transform:scale(1.03);-webkit-touch-callout:none}
+.zoom .z-seta{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:#0d1520;padding:0}
+@media (hover:hover){.zoom .z-x:hover,.zoom .z-seta:hover{border-color:var(--gold);color:var(--gold2)}}
+.zoom .z-lado{display:flex;flex-direction:column;justify-content:center;padding:80px 30px 30px;border-left:1px solid var(--line);background:#080d15;overflow-y:auto}
+.zoom .z-lado p{margin:0}
+.zoom .z-de{font-size:13px;color:var(--muted)}
+.zoom h2{font-size:27px;line-height:1.12;letter-spacing:-.8px;font-weight:500;margin:8px 0 22px;text-wrap:balance}
+.zoom .z-como{font-size:13.5px;line-height:1.55;color:#b9bec6;margin-top:18px!important}
+.zoom .z-como b{color:#fff;font-weight:600}
+.zoom .z-n{font-size:13px;color:var(--muted);margin-top:22px!important}
+@media (max-width:899px){
+  .zoom{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .zoom .z-x{right:12px;top:max(10px,env(safe-area-inset-top))}
+  .zoom .z-meio{padding:calc(64px + env(safe-area-inset-top)) 12px 14px;gap:12px}
+  .zoom .z-quadro{--alt:calc(100vh - 340px);--alt:calc(100dvh - 310px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .zoom .z-lado{position:relative;justify-content:flex-start;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line)}
+  .zoom h2{font-size:21px;letter-spacing:-.5px;margin:4px 0 14px}
+  .zoom .z-lado .btn{max-width:420px}
+  .zoom .z-como{font-size:13px;margin-top:12px!important}
+  .zoom .z-n{position:absolute;right:16px;top:16px;margin:0!important}
+  .zoom .z-de{padding-right:88px}
+}
+@media (max-width:639px){
+  .linha-sec{gap:6px 14px}
+  .linha-sec + .sec-sub{margin-top:8px}
+  .telas{grid-template-columns:1fr 1fr}
+  .artes,.artes[data-de="celular"],.artes[data-de="ipad"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;margin-top:16px}
+  .artes[data-de="ultrawide"]{grid-template-columns:minmax(0,1fr)}
+  .arte .nome{font-size:13px;margin-top:7px}
+  .zoom .z-seta{display:none}
+}
+/* computador: página mais larga e a coluna lateral acompanha a rolagem */
+@media (min-width:1024px){
+  .nova .wrap{max-width:1400px;padding:0 32px}
+  .nova main.wrap{padding-top:36px;padding-bottom:48px}
+  .nova .lateral{position:sticky;bottom:24px;align-self:end;min-height:calc(100vh - 116px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.zoom,.artes.espera .foto{animation:none!important}}
 </style>
 <script defer src="../assets/natal/neve.js?v=2"></script>
 </head>

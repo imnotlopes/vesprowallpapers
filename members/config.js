@@ -135,6 +135,8 @@ Object.assign(window.MEMBROS, {
   idiomaPadrao: "en",
   idiomas: ["en", "es", "de", "fr", "it", "pt"],  // de, fr, it e o espanhol da Espanha: paises/ww-textos.js
   api: "/api/membros-entrar",
+  // galeria do site da marca (29/12/2026): cada pintura abre grande e baixa direto. Sem esta linha, a coleção mostra os botões das pastas.
+  apiArtes: "/api/membros-artes",
 
   // sem WhatsApp no mundo (pedido em 15/12/2026): só o e-mail de suporte e o Instagram
   suporte: {
@@ -220,3 +222,6 @@ Object.assign(window.MEMBROS, {
     acervo:     { colecoes: ["acervo"], pagou: "19.99" }
   }
 });
+
+// 01/01/2027: no mundo a capa das exclusivas é a pantera (a do Brasil, no config comum, lembra o logo antigo)
+window.MEMBROS.colecoes.exclusivas.capa = "membros/limpas/exclusivas-capa-mundo.webp";

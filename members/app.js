@@ -11,6 +11,10 @@
   var UA = navigator.userAgent || "";
   var APARELHO = /iPhone|iPod/.test(UA) ? "ios" : /Android/.test(UA) ? "android" : /Macintosh|Mac OS/.test(UA) ? "mac" : "pc";
   var CELULAR = APARELHO === "ios" || APARELHO === "android";
+  // galeria com download por pintura: só nas áreas que têm "apiArtes" no config (hoje, a worldwide)
+  var GALERIA = C.apiArtes || "";
+  var FONE = /iPhone|iPod|Android.*Mobile/.test(UA), IPAD = /iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  var PASSO = IPAD ? 0 : { ios: 0, android: 1, pc: 2, mac: 3 }[APARELHO];
 
   /* ---------- utilidades ---------- */
   function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -23,7 +27,8 @@
     lang: detectarIdioma(),
     email: "", erro: "", ocupado: false,
     dados: null,
-    perfil: ler("vespro_demo_perfil") || "completa"
+    perfil: ler("vespro_demo_perfil") || "completa",
+    galerias: {}, tela: {}, aberta: null
   };
   function L() { return T[st.lang] || T.pt; }
   function t(k, v) { var x = L()[k]; if (x == null) x = T.pt[k]; return v ? fill(x, v) : x; }
@@ -159,6 +164,7 @@
   function rota() {
     var h = location.hash.replace(/^#\/?/, "");
     var m = h.match(/^c\/([a-z_]+)/);
+    if (m && m[1] === "essencial" && st.dados && !tem("essencial")) m[1] = "signature"; // as artes do Essential fazem parte do Signature
     if (m && C.colecoes[m[1]]) return { u: C.colecoes[m[1]].universo, col: m[1] };
     if (h === "movies") return { u: "movies" };
     return { u: "wallpapers" };
@@ -175,6 +181,12 @@
     ajuda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1 4.5A9 9 0 0 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>',
     guia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6m-2.5-2.5L12 17l2.5-2.5"/></svg>',
     seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+    ipad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+    ultrawide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="10" rx="2"/><path d="M8 20h8"/></svg>',
+    baixar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg>',
+    anterior: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+    proxima: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+    fechar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     pasta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5m-2.5-2.5L12 16l2.5-2.5"/></svg>'
   };
   function idiomasHtml() {
@@ -389,26 +401,15 @@
     var volta = c.universo === "movies" ? "#/movies" : "#/";
     var h = '<a class="voltar" href="' + volta + '">← ' + esc(t("voltar")) + "</a>" +
       '<section class="c-hero">' + img(c.capa, c.nome) + '<div class="txt"><span class="selo">' + esc(meu ? "✓ VESPRO" : (c.so === "acervo" ? t("so_acervo") : t("bloqueada"))) + "</span>" +
-      "<h1>" + esc(c.nome) + "</h1><p>" + esc(desc) + (c.qtd ? " · " + esc(t("wallpapers", { q: c.qtd })) : "") + "</p></div></section>";
+      "<h1>" + esc(c.nome) + "</h1><p>" + esc(desc) + (c.qtd && !(meu && GALERIA) ? " · " + esc(t("wallpapers", { q: c.qtd })) : "") + "</p></div></section>";
     if (meu) {
-      var links = (st.dados.colecoes[id]) || {};
-      var ordem = c.downloads.slice();
-      if (CELULAR && ordem.indexOf("celular") > 0) { ordem.splice(ordem.indexOf("celular"), 1); ordem.unshift("celular"); }
-      var ideal = CELULAR ? "celular" : (ordem.indexOf("desktop") >= 0 ? "desktop" : "");
-      var downloads = '<h2 class="sec">' + t("baixar_titulo") + '</h2><div class="downloads">' + ordem.map(function (k) {
-        var d = L().dl[k], href = links[k] || "";
-        return '<a class="dl' + (k === ideal && ordem.length > 1 ? " ideal" : "") + '" href="' + esc(href || "#") + '" target="_blank" rel="noopener" data-dl="' + (href ? (href === "#demo" ? "demo" : "ok") : "falta") + '" data-col="' + id + '">' +
-          '<span class="ic">' + ICONES[k] + "</span><span><b>" + esc(d.t) + "</b><small>" + esc(d.d) + "</small>" +
-          (k === ideal && ordem.length > 1 ? '<em class="ideal-tag">' + esc(t("ideal_aparelho")) + "</em>" : "") + '</span><span class="seta">↗</span></a>';
-      }).join("") + "</div>";
+      if (GALERIA) return h + telaGaleria(id);
+      var downloads = '<h2 class="sec">' + t("baixar_titulo") + "</h2>" + botoesPastas(id);
       var abrir = { ios: 0, android: 1, pc: 2, mac: 3 }[APARELHO];
       var como = '<h2 class="sec">' + esc(t("como_titulo")) + '</h2><div class="como">' + L().como.map(function (x, i) {
         return "<details" + (i === abrir ? " open" : "") + "><summary>" + esc(x.t) + "</summary><span>" + esc(x.p) + "</span></details>";
       }).join("") + "</div>";
-      // guia em PDF (bônus da coleção): arquivo fica no próprio site, em /assets/
-      var g = L().guia;
-      if (c.guia && g) como += '<a class="dl guia" href="' + A + c.guia + '" target="_blank" rel="noopener" data-dl="ok" data-col="' + id + '-guia">' +
-        '<span class="ic">' + ICONES.guia + "</span><span><b>" + esc(g.t) + "</b><small>" + esc(g.d) + '</small></span><span class="seta">↓</span></a>';
+      como += guiaHtml(id);
       var galeria = '<h2 class="sec">' + esc(t("previa")) + '</h2><div class="galeria">' + c.artes.map(function (s) { return img(s, ""); }).join("") + "</div>";
       var of = ofertaPrincipal(c.universo), ofH = of ? cardOferta(of) : "";
       // computador: galeria à esquerda; downloads, passo a passo e oferta à direita
@@ -419,6 +420,162 @@
     var previa = '<h2 class="sec">' + esc(t("previa")) + '</h2><p class="sec-sub">' + esc(t("previa_trancada")) + '</p><div class="galeria trancada">' + c.artes.map(function (s) { return img(s, ""); }).join("") + "</div>";
     if (largo()) return h + painel(previa, ofC);
     return h + ofC + previa;
+  }
+
+  /* ---------- pastas do Drive e guia em PDF ---------- */
+  function botoesPastas(id) {
+    var c = C.colecoes[id], links = (st.dados.colecoes[id]) || {};
+    var ordem = c.downloads.slice();
+    if (CELULAR && ordem.indexOf("celular") > 0) { ordem.splice(ordem.indexOf("celular"), 1); ordem.unshift("celular"); }
+    var ideal = CELULAR ? "celular" : (ordem.indexOf("desktop") >= 0 ? "desktop" : "");
+    return '<div class="downloads">' + ordem.map(function (k) {
+      var d = L().dl[k], href = links[k] || "";
+      return '<a class="dl' + (k === ideal && ordem.length > 1 ? " ideal" : "") + '" href="' + esc(href || "#") + '" target="_blank" rel="noopener" data-dl="' + (href ? (href === "#demo" ? "demo" : "ok") : "falta") + '" data-col="' + id + '">' +
+        '<span class="ic">' + ICONES[k] + "</span><span><b>" + esc(d.t) + "</b><small>" + esc(d.d) + "</small>" +
+        (k === ideal && ordem.length > 1 ? '<em class="ideal-tag">' + esc(t("ideal_aparelho")) + "</em>" : "") + '</span><span class="seta">↗</span></a>';
+    }).join("") + "</div>";
+  }
+  // guia em PDF (bônus da coleção): arquivo fica no próprio site, em /assets/
+  function guiaHtml(id) {
+    var c = C.colecoes[id], g = L().guia;
+    return c.guia && g ? '<a class="dl guia" href="' + A + c.guia + '" target="_blank" rel="noopener" data-dl="ok" data-col="' + id + '-guia">' +
+      '<span class="ic">' + ICONES.guia + "</span><span><b>" + esc(g.t) + "</b><small>" + esc(g.d) + '</small></span><span class="seta">↓</span></a>' : "";
+  }
+
+  /* ---------- galeria da coleção (config "apiArtes") ----------
+     Mesma experiência do site da marca: a página mostra só as pinturas; o download aparece com a pintura aberta.
+     A lista vem de api/membros-artes. Se ela falhar, entram os botões das pastas: ninguém fica sem os arquivos. */
+  var baixarUrl = function (id) { return "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t"; };
+  var fotoUrl = function (id, w) { return "https://lh3.googleusercontent.com/d/" + id + (w ? "=w" + w + "-rj" : "=s0"); };
+  var fotoReserva = function (id, w) { return "https://drive.google.com/thumbnail?id=" + id + "&sz=w" + (w || 1920); };
+  function nomeArte(a, i) { return a.n ? a.n + (a.c ? " · " + t("cena", { n: a.c }) : "") : t("obra", { n: i + 1 }); }
+
+  function carregarGaleria(id) {
+    var g = st.galerias[id] = { estado: "indo", secoes: [] }, email = st.email;
+    function pronto(secoes) {
+      if (st.galerias[id] !== g || !st.dados || st.email !== email) return; // saiu ou trocou de conta no meio
+      g.secoes = secoes || []; g.estado = g.secoes.length ? "ok" : "erro";
+      if (rota().col === id) render();
+    }
+    if (DEMO) { // demonstração: as prévias da coleção, sem download
+      setTimeout(function () { pronto([{ tela: "desktop", artes: C.colecoes[id].artes.map(function (s) { return { src: A + s }; }) }]); }, 300);
+      return g;
+    }
+    fetch(GALERIA, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, pais: C.pais, colecao: id }) })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { pronto(d.secoes); })
+      .catch(function () { pronto(null); });
+    return g;
+  }
+  // tela aberta: a que a pessoa escolheu ou a do aparelho dela
+  function telaAtual(id, g) {
+    var ts = g.secoes.map(function (s) { return s.tela; }), minha = FONE ? "celular" : IPAD ? "ipad" : "desktop";
+    return ts.indexOf(st.tela[id]) >= 0 ? st.tela[id] : ts.indexOf(minha) >= 0 ? minha : ts[0];
+  }
+  function telaGaleria(id) {
+    var c = C.colecoes[id], g = st.galerias[id] || carregarGaleria(id), corpo;
+    if (g.estado === "ok") {
+      var tela = telaAtual(id, g), nomes = L().telas, artes = g.secoes.filter(function (s) { return s.tela === tela; })[0].artes;
+      st.aberta = { col: id, tela: tela, artes: artes, de: c.nome + (g.secoes.length > 1 ? " · " + nomes[tela] : "") };
+      corpo = '<p class="sec-sub">' + esc(t("abra_uma")) + "</p>" +
+        (g.secoes.length < 2 ? "" : '<div class="telas" role="group" aria-label="' + esc(t("telas_rotulo")) + '">' + g.secoes.map(function (s) {
+          return '<button class="tela" type="button" data-tela="' + s.tela + '" aria-pressed="' + (s.tela === tela) + '"><span class="ic">' + ICONES[s.tela] + "</span><span><b>" + esc(nomes[s.tela]) + "</b><small>" + esc(t("arquivos", { n: s.artes.length })) + "</small></span></button>";
+        }).join("") + "</div>") +
+        '<ul class="artes" data-de="' + tela + '">' + artes.map(function (a, i) {
+          return '<li><button class="arte" type="button" data-abrir="' + i + '" aria-haspopup="dialog"><span class="foto"><img ' + (a.src ? 'src="' + a.src + '"' : 'data-id="' + esc(a.id) + '"') + ' alt="" loading="lazy" decoding="async"></span><span class="nome">' + esc(nomeArte(a, i)) + "</span></button></li>";
+        }).join("") + "</ul>";
+    } else if (g.estado === "indo") {
+      corpo = '<p class="sec-sub" role="status">' + esc(t("abrindo_galeria")) + '</p><ul class="artes espera" data-de="' + (FONE ? "celular" : "desktop") + '" aria-hidden="true">' + new Array(9).join('<li><span class="foto"></span></li>') + "</ul>";
+    } else corpo = '<p class="sec-sub">' + esc(t("galeria_erro")) + "</p>" + botoesPastas(id);
+    var como = '<h2 class="sec">' + esc(t("como_titulo")) + '</h2><div class="como">' + L().como_galeria.map(function (x, i) {
+      return "<details" + (i === PASSO ? " open" : "") + "><summary>" + esc(x.t) + "</summary><span>" + esc(x.abra + " " + x.depois) + "</span></details>";
+    }).join("") + "</div>" + guiaHtml(id);
+    var of = ofertaPrincipal(c.universo);
+    return '<div class="linha-sec"><h2 class="sec">' + t("baixar_titulo") + "</h2>" +
+      "</div>" + corpo + como + (of ? cardOferta(of) : "");
+  }
+  // O Google recusa parte das miniaturas quando muitas são pedidas de uma vez: tenta de novo com intervalo, alternando o endereço
+  function carregarFotos() {
+    [].forEach.call(app.querySelectorAll("img[data-id]"), function (im) {
+      var id = im.getAttribute("data-id"), n = 0, urls = [fotoUrl(id, 640), fotoReserva(id, 640)];
+      im.removeAttribute("data-id"); im.referrerPolicy = "no-referrer";
+      im.onerror = function () { if (++n > 5) { im.style.visibility = "hidden"; return; } setTimeout(function () { im.src = urls[n % 2] + (n > 1 ? "#" + n : ""); }, 500 * n + Math.random() * 700); };
+      im.src = urls[0];
+    });
+  }
+
+  /* pintura aberta: grande, com o download e como usar neste aparelho */
+  var PROPORCAO = { desktop: 16 / 9, celular: 9 / 16, ipad: 3 / 4, ultrawide: 21 / 9 };
+  var zoomEl = null, zoomEm = 0, redesenhar = false;
+  function z(sel) { return zoomEl.querySelector(sel); }
+  function peca(i) { return app.querySelector('[data-abrir="' + i + '"]'); }
+  function abrirArte(i) {
+    // só explica o papel de parede quando a pintura é para o tipo de aparelho que a pessoa está usando
+    var o = st.aberta, serve = FONE || IPAD || APARELHO === "android" || o.tela === "desktop" || o.tela === "ultrawide", p = L().como_galeria[PASSO];
+    zoomEl = document.createElement("div"); zoomEl.className = "zoom"; zoomEl.setAttribute("role", "dialog"); zoomEl.setAttribute("aria-modal", "true"); zoomEl.setAttribute("aria-labelledby", "z-nome");
+    zoomEl.innerHTML = '<button class="z-x" type="button" data-z="x" aria-label="' + esc(t("fechar")) + '">' + ICONES.fechar + "</button>" +
+      '<div class="z-meio"><button class="z-seta" type="button" data-z="-1" aria-label="' + esc(t("arte_anterior")) + '">' + ICONES.anterior + '</button><div class="z-quadro"><img alt="" referrerpolicy="no-referrer"></div><button class="z-seta" type="button" data-z="1" aria-label="' + esc(t("arte_proxima")) + '">' + ICONES.proxima + "</button></div>" +
+      '<div class="z-lado"><p class="z-de">' + esc(o.de) + '</p><h2 id="z-nome" aria-live="polite"></h2><a class="btn" data-baixar rel="noopener"></a>' +
+      (serve ? '<p class="z-como"><b>' + esc(p.t) + ".</b> " + esc(p.aqui + " " + p.depois) + "</p>" : "") + '<p class="z-n"></p></div>';
+    document.body.appendChild(zoomEl); document.body.style.overflow = "hidden";
+    history.pushState({ zoom: 1 }, ""); // o voltar do celular fecha a pintura em vez de sair da coleção
+    mostrarArte(i); z(".z-x").focus();
+  }
+  function mostrarArte(i) {
+    var o = st.aberta, n = o.artes.length; i = zoomEm = (i + n) % n;
+    var a = o.artes[i], nome = nomeArte(a, i), im = z(".z-quadro img"), box = z(".z-quadro"), p = peca(i), mini = p && p.querySelector("img"), veio = mini && mini.complete && mini.naturalWidth, grande = new Image(), vezes = 0;
+    var alta = o.tela === "celular" || o.tela === "ipad", urls = a.src ? [a.src, a.src] : [fotoUrl(a.id, alta ? 0 : 1920), fotoReserva(a.id)];
+    z("#z-nome").textContent = nome; z(".z-n").textContent = t("de_n", { i: i + 1, n: n });
+    var b = z("[data-baixar]"); b.href = a.src ? "#demo" : baixarUrl(a.id); b.innerHTML = ICONES.baixar + "<span>" + esc(t("baixar")) + "</span>"; b.setAttribute("aria-label", t("baixar") + ": " + nome);
+    // a miniatura entra na hora e a versão grande troca de lugar com ela quando chega
+    function proporcao(w, h) { box.style.setProperty("--r", w && h ? w / h : PROPORCAO[o.tela]); }
+    proporcao(veio && mini.naturalWidth, veio && mini.naturalHeight);
+    box.classList.add("chegando"); im.alt = nome; im.src = veio ? mini.currentSrc || mini.src : a.src || fotoUrl(a.id, 640);
+    grande.referrerPolicy = "no-referrer";
+    grande.onload = function () { if (!zoomEl || zoomEm !== i) return; proporcao(grande.naturalWidth, grande.naturalHeight); im.src = grande.src; box.classList.remove("chegando"); };
+    grande.onerror = function () { if (!zoomEl || zoomEm !== i) return; if (++vezes > 3) { box.classList.remove("chegando"); return; } setTimeout(function () { grande.src = urls[vezes % 2] + (vezes > 1 ? "#" + vezes : ""); }, 600 * vezes); };
+    grande.src = urls[0];
+  }
+  function tirarZoom() { if (!zoomEl) return; zoomEl.remove(); zoomEl = null; document.body.style.overflow = ""; }
+  function fecharArte() { if (history.state && history.state.zoom) history.back(); else fechou(); }
+  function fechou() { // volta para a última pintura vista, não para a primeira que foi aberta
+    if (!zoomEl) return;
+    tirarZoom(); if (redesenhar) { redesenhar = false; render(); }
+    var p = peca(zoomEm); if (p) p.focus();
+  }
+  function comecando(b) { // o Google leva alguns segundos para começar a mandar o arquivo
+    b.innerHTML = ICONES.baixar + "<span>" + esc(t("baixando")) + "</span>"; clearTimeout(comecando.t);
+    comecando.t = setTimeout(function () { if (zoomEl && zoomEl.contains(b)) b.innerHTML = ICONES.baixar + "<span>" + esc(t("baixar")) + "</span>"; }, 4000);
+  }
+  if (GALERIA) {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tela],[data-abrir],[data-z],[data-baixar]");
+      if (!b) { if (zoomEl && e.target.classList.contains("z-meio")) fecharArte(); return; }
+      if (b.hasAttribute("data-tela")) {
+        st.tela[rota().col] = b.getAttribute("data-tela"); render();
+        var on = app.querySelector('.tela[aria-pressed="true"]'); if (on) on.focus({ preventScroll: true });
+      } else if (b.hasAttribute("data-abrir")) abrirArte(+b.getAttribute("data-abrir"));
+      else if (b.hasAttribute("data-baixar")) {
+        if (b.getAttribute("href") === "#demo") { e.preventDefault(); aviso(t("demo_link")); return; }
+        rastrear("MembrosDownload", { content_name: st.aberta.col }); comecando(b);
+      } else if (b.getAttribute("data-z") === "x") fecharArte();
+      else mostrarArte(zoomEm + (+b.getAttribute("data-z")));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!zoomEl) return;
+      if (e.key === "Escape") fecharArte();
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") mostrarArte(zoomEm + (e.key === "ArrowLeft" ? -1 : 1));
+      else if (e.key === "Tab") { var f = [].filter.call(zoomEl.querySelectorAll("button,a"), function (x) { return x.offsetWidth; }), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    });
+    // no celular, arrastar para o lado troca de pintura (menos com a página ampliada pelos dedos)
+    var toque = null;
+    document.addEventListener("touchstart", function (e) { toque = zoomEl && e.touches.length === 1 && e.target.closest(".z-meio") ? e.touches[0] : null; }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (!zoomEl || !toque || (window.visualViewport && window.visualViewport.scale > 1.05)) return;
+      var fim = e.changedTouches[0], x = fim.clientX - toque.clientX, y = fim.clientY - toque.clientY; toque = null;
+      if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) mostrarArte(zoomEm + (x < 0 ? 1 : -1));
+    }, { passive: true });
+    window.addEventListener("popstate", function (e) { if (!(e.state && e.state.zoom)) fechou(); });
   }
 
   function telaDemoBar() {
@@ -433,11 +590,13 @@
     var l = L();
     document.documentElement.lang = l.lang;
     document.title = l.titulo_pag;
+    tirarZoom();
     if (!st.dados) { document.body.className = ""; app.innerHTML = telaLogin(); focoLogin(); return; }
     var r = rota();
-    document.body.className = r.u === "movies" ? "u-movies" : "";
+    document.body.className = (r.u === "movies" ? "u-movies" : "") + (GALERIA ? " nova" : "");
     var corpo = r.col ? telaColecao(r.col) : r.u === "movies" ? telaMovies() : telaWallpapers();
     app.innerHTML = topo(r) + '<main class="wrap">' + corpo + "</main>" + rodape() + abasBaixo(r) + telaDemoBar();
+    carregarFotos();
     var chave = location.hash;
     if (chave !== ultimaRota) { window.scrollTo(0, 0); ultimaRota = chave; }
   }
@@ -496,7 +655,7 @@
       .catch(function () { st.ocupado = false; st.erro = esc(t("erro_carregar")); render(); });
   }
   function sair() {
-    st.dados = null; st.erro = "";
+    st.dados = null; st.erro = ""; st.galerias = {}; st.tela = {};
     gravar(CHAVE_EMAIL, null);
     location.hash = "";
     render();
@@ -529,7 +688,7 @@
     if (e.target.getAttribute("data-acao") === "idioma") { trocarIdioma(e.target.value); return; }
     if (e.target.getAttribute("data-acao") === "perfil") {
       st.perfil = e.target.value; gravar("vespro_demo_perfil", st.perfil);
-      st.dados = dadosDemo(); render();
+      st.galerias = {}; st.dados = dadosDemo(); render();
     }
   });
   app.addEventListener("click", function (e) {
@@ -558,7 +717,7 @@
   });
   window.addEventListener("hashchange", function () { if (st.dados) render(); });
   if (MQ_LARGO) {
-    var aoMudar = function () { if (st.dados) render(); };
+    var aoMudar = function () { if (zoomEl) redesenhar = true; else if (st.dados) render(); };
     if (MQ_LARGO.addEventListener) MQ_LARGO.addEventListener("change", aoMudar); else if (MQ_LARGO.addListener) MQ_LARGO.addListener(aoMudar);
   }
 
