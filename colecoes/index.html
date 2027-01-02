@@ -327,6 +327,62 @@ footer{text-align:center;color:#6f7680;font-size:11px;padding:22px 0 30px}
   </div>
   </section>
 
+  <!-- Como recebe as 200 exclusivas -->
+<section class="recebe" id="como-recebe">
+<style>
+.recebe{margin:52px 0 8px}
+.recebe h2{margin-top:0;text-wrap:balance}
+.recebe .rs{text-align:center;color:#cfd4da;font-size:16px;line-height:1.55;max-width:460px;margin:0 auto 26px;text-wrap:balance}
+.recebe .rg{display:grid;gap:28px;justify-items:center}
+.recebe .tel{width:min(280px,76vw);padding:8px;border-radius:44px;background:#05080d;border:1px solid rgba(217,184,120,.45);box-shadow:0 34px 80px -36px #000}
+.recebe video{display:block;width:100%;height:auto;aspect-ratio:320/693;border-radius:36px;background:#060a10}
+.recebe ol{list-style:none;margin:0;padding:0;width:100%;max-width:440px;display:grid;gap:6px}
+.recebe li button{display:grid;grid-template-columns:34px 1fr;gap:14px;width:100%;text-align:left;padding:14px;border-radius:14px;border:1px solid transparent;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .25s,border-color .25s}
+.recebe li button[aria-current]{background:rgba(217,184,120,.09);border-color:rgba(217,184,120,.42)}
+.recebe li button:focus-visible{outline:2px solid var(--gold,#d9b878);outline-offset:2px}
+.recebe li i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1px solid rgba(217,184,120,.6);color:var(--gold,#d9b878)}
+.recebe li button[aria-current] i{background:var(--gold,#d9b878);color:#060a10}
+.recebe li b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.recebe li small{display:block;font-size:14.5px;line-height:1.5;color:#b9c0c9;margin-top:3px}
+.recebe .rn{text-align:center;color:#b9c0c9;font-size:14.5px;margin:22px auto 0;max-width:460px;text-wrap:balance}
+@media (min-width:960px){.recebe{margin-top:80px}.recebe .rg{grid-template-columns:auto 1fr;gap:72px;align-items:center;max-width:820px;margin:0 auto}.recebe .tel{width:300px}}
+</style>
+<h2>Como você recebe <span class="serif">as 200 exclusivas</span></h2>
+<p class="rs">Elas abrem na sua área de membros assim que o pagamento é aprovado. Veja o caminho todo, do e-mail até a sua tela nova.</p>
+<div class="rg">
+<div class="tel"><video muted loop playsinline preload="none" poster="../assets/video/membros-exclusivas-poster.webp?v=1" data-src="../assets/video/membros-exclusivas.mp4?v=1" width="640" height="1386" aria-label="Vídeo da área de membros: entrando com o e-mail, abrindo as pinturas exclusivas, baixando uma e colocando na tela"></video></div>
+<ol>
+<li><button type="button" data-t="0" aria-current="step"><i>1</i><span><b>Entre com o seu e-mail</b><small>Acesse membros.vesprowallpapers.com com o e-mail da compra. Sem senha.</small></span></button></li>
+<li><button type="button" data-t="11.0"><i>2</i><span><b>Abra a Exclusive Expansion</b><small>As 200+ exclusivas abrem ali mesmo, dentro da área.</small></span></button></li>
+<li><button type="button" data-t="14.8"><i>3</i><span><b>Escolha a sua tela</b><small>99 para celular, 153 para notebook, 50 para iPad e 50 para ultrawide.</small></span></button></li>
+<li><button type="button" data-t="20.6"><i>4</i><span><b>Escolha e baixe</b><small>Veja a pintura grande, toque em Baixar e coloque na sua tela.</small></span></button></li>
+</ol>
+</div>
+<p class="rn">Sua coleção fica guardada na área: dá para voltar e baixar de novo.</p>
+<script>
+(function(){
+  var s=document.getElementById('como-recebe'),v=s.querySelector('video'),bs=[].slice.call(s.querySelectorAll('[data-t]'));
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function carrega(){ if(!v.getAttribute('src')) v.src=v.getAttribute('data-src'); }
+  function toca(){ carrega(); var p=v.play(); if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') v.controls=true; }); }
+  // no celular os passos ficam abaixo do vídeo: tocar num passo traz o vídeo de volta para a tela
+  function mostra(){ var r=v.getBoundingClientRect(),h=innerHeight; if(r.top<0||r.bottom>h) v.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'}); }
+  // passo tocado antes de o vídeo carregar: guarda o ponto e pula assim que der, sem recomeçar o carregamento
+  var alvo=null;
+  function marca(){ var n=alvo===null?v.currentTime:alvo,a=0; bs.forEach(function(b,i){ if(n>=+b.getAttribute('data-t')-.1) a=i; }); bs.forEach(function(b,i){ if(i===a) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); }); }
+  v.addEventListener('timeupdate',marca); v.addEventListener('seeked',marca);
+  v.addEventListener('loadedmetadata',function(){ if(alvo!==null){ v.currentTime=alvo; alvo=null; } });
+  bs.forEach(function(b){ b.addEventListener('click',function(){ var t=+b.getAttribute('data-t'); mostra();
+    if(v.readyState>0) v.currentTime=t; else alvo=t;
+    marca(); toca(); }); });
+  if(calmo||!('IntersectionObserver' in window)){ v.controls=true; carrega(); return; }
+  // só baixa o vídeo quando ele aparece, e pausa fora da tela
+  new IntersectionObserver(function(e){ if(e[e.length-1].intersectionRatio>=.25) toca(); else v.pause(); },{threshold:[0,.25,.5]}).observe(v);
+})();
+</script>
+</section>
+<!-- /Como recebe -->
+
   <section class="oferta card" id="oferta">
     <span class="selo">Só nesta página</span>
     <h3 class="c-nome">As coleções + 200 exclusivas</h3>
