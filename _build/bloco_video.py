@@ -16,7 +16,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIM = '<!-- /Como recebe -->'
 BLOCO_RE = r'<!-- Como recebe [^>]*-->.*?' + re.escape(FIM) + r'\s*'
 TIPOS = {
- 'exclusivas': dict(ini='<!-- Como recebe as 200 exclusivas -->', classe='recebe', h2='', css='', video='membros-exclusivas.mp4?v=1', poster='membros-exclusivas-poster.webp?v=1',
+ 'exclusivas': dict(ini='<!-- Como recebe as 200 exclusivas -->', classe='recebe', h2='', css='', video='membros-exclusivas.mp4?v=2', poster='membros-exclusivas-poster.webp?v=2',
   titulo='Como você recebe <span class="serif">as 200 exclusivas</span>',
   sub='Elas abrem na sua área de membros assim que o pagamento é aprovado. Veja o caminho todo, do e-mail até a sua tela nova.',
   rotulo='Vídeo da área de membros: entrando com o e-mail, abrindo as pinturas exclusivas, baixando uma e colocando na tela',
@@ -25,7 +25,7 @@ TIPOS = {
           (14.8, 'Escolha a sua tela', '99 para celular, 153 para notebook, 50 para iPad e 50 para ultrawide.'),
           (20.6, 'Escolha e baixe', 'Veja a pintura grande, toque em Baixar e coloque na sua tela.')]),
  'principal': dict(ini='<!-- Como recebe a coleção -->', classe='recebe px-6 py-20 md:py-36 border-t border-border/30', h2=' class="text-4xl md:text-6xl font-medium tracking-[-1px] text-center mb-4"',
-  css='.recebe{margin:0}.recebe .rs{font-size:17px;margin-bottom:34px}@media (min-width:960px){.recebe .rs{margin-bottom:56px}}', video='membros-area.mp4?v=1', poster='membros-area-poster.webp?v=1',
+  css='.recebe{margin:0}.recebe .rs{font-size:17px;margin-bottom:34px}@media (min-width:960px){.recebe .rs{margin-bottom:56px}}', video='membros-area.mp4?v=2', poster='membros-area-poster.webp?v=2',
   titulo='Por dentro da sua <span class="font-serif italic font-normal">área de membros</span>',
   sub='Ela abre assim que o pagamento é aprovado. O vídeo mostra a Coleção Completa.',
   rotulo='Vídeo da área de membros: entrando com o e-mail, abrindo a coleção, baixando uma pintura e colocando na tela',
