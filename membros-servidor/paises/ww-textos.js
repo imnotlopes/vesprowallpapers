@@ -87,6 +87,8 @@ window.TEXTOS.de = {
     { t: "Mac", p: "Klicke mit der rechten Maustaste auf das Bild und wähle „Schreibtischbild festlegen“." }
   ],
   abra_uma: "Öffne ein Gemälde, um es groß zu sehen und herunterzuladen.",
+  drive_titulo: "Lieber über Google Drive herunterladen?",
+  drive_sub: "Dieselben Gemälde in Ordnern, um alle auf einmal herunterzuladen.",
   pasta_inteira: "Ganzen Ordner öffnen",
   baixar: "Herunterladen",
   baixando: "Download startet...",
@@ -216,6 +218,8 @@ window.TEXTOS.fr = {
     { t: "Mac", p: "Faites un clic droit sur l’image puis « Définir l’image du bureau »." }
   ],
   abra_uma: "Ouvrez une peinture pour la voir en grand et la télécharger.",
+  drive_titulo: "Vous préférez télécharger depuis Google Drive ?",
+  drive_sub: "Les mêmes peintures, en dossiers, pour tout télécharger d’un coup.",
   pasta_inteira: "Ouvrir le dossier complet",
   baixar: "Télécharger",
   baixando: "Le téléchargement commence...",
@@ -345,6 +349,8 @@ window.TEXTOS.it = {
     { t: "Mac", p: "Fai clic destro sull’immagine e scegli \"Imposta immagine scrivania\"." }
   ],
   abra_uma: "Apri un dipinto per vederlo in grande e scaricarlo.",
+  drive_titulo: "Preferisci scaricare da Google Drive?",
+  drive_sub: "Gli stessi dipinti, in cartelle, per scaricarli tutti insieme.",
   pasta_inteira: "Apri la cartella completa",
   baixar: "Scarica",
   baixando: "Il download sta iniziando...",

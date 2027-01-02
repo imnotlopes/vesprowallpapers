@@ -196,6 +196,8 @@ window.TEXTOS = {
       pasta: { t: "Open the collection", d: "All files" }
     },
     abra_uma: "Open a painting to see it large and download it.",
+    drive_titulo: "Prefer to download from Google Drive?",
+    drive_sub: "The same paintings, in folders, to download them all at once.",
     pasta_inteira: "Get the full folder",
     baixar: "Download",
     baixando: "Starting your download...",
@@ -316,6 +318,8 @@ window.TEXTOS = {
       pasta: { t: "Abrir la colección", d: "Todos los archivos" }
     },
     abra_uma: "Abre una pintura para verla en grande y descargarla.",
+    drive_titulo: "¿Prefieres descargar desde Google Drive?",
+    drive_sub: "Las mismas pinturas, en carpetas, para descargarlas todas de una vez.",
     pasta_inteira: "Abrir la carpeta completa",
     baixar: "Descargar",
     baixando: "Empezando la descarga...",

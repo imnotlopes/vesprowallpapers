@@ -14,7 +14,7 @@ Object.assign(window.MEMBROS, {
   api: "/api/membros-entrar",
   // galeria do site da marca (29/12/2026): cada pintura abre grande e baixa direto. Sem esta linha, a coleção mostra os botões das pastas.
   apiArtes: "/api/membros-artes",
-  pastasNaGaleria: false,  // o Brasil tem a opção do Drive desde 02/01/2027; no mundo, só se ele pedir (precisa dos textos nas seis línguas)
+  pastasNaGaleria: true,   // 02/01/2027, pedido dele: a opção do Google Drive junto da galeria, como no Brasil (textos nas seis línguas)
 
   // sem WhatsApp no mundo (pedido em 15/12/2026): só o e-mail de suporte e o Instagram
   suporte: {
