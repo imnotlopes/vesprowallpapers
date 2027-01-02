@@ -31,7 +31,7 @@ window.MEMBROS = {
   suporte: {
     email: "support@vesprowallpapers.com",
     whatsapp: "5511989455471",  // só números, com DDI
-    instagram: "vesprowallpapers.co"   // 01/01/2027: o mesmo @ do mundo (confirmado por ele); aparece no rodapé "Precisa de ajuda?"
+    instagram: "vesprowallpapers"   // 02/01/2027: o Instagram do Brasil (o do mundo é vesprowallpapers.co); aparece no rodapé "Precisa de ajuda?"
   },
 
   /* ---------- Coleções ----------
