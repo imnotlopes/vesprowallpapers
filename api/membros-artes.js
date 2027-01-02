@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
     if (erro) return res.status(status).json({ erro });
     const colecao = String(corpo.colecao || "");
     if (!Object.prototype.hasOwnProperty.call(dados.colecoes, colecao)) return res.status(403).json({ erro: "sem_acesso" });
-    const secoes = await artesDaColecao(colecao, dados.colecoes[colecao]).catch((e) => { console.error("Pasta de entrega sem resposta:", colecao, e.message); return null; });
+    const secoes = await artesDaColecao(colecao, dados.colecoes[colecao], String(corpo.pais || "")).catch((e) => { console.error("Pasta de entrega sem resposta:", colecao, e.message); return null; });
     if (!secoes) return res.status(502).json({ erro: "pasta" });
     if (!secoes.length) console.error("Pasta de entrega VAZIA:", colecao);
     return res.status(200).json({ secoes });

@@ -23,13 +23,17 @@ window.MEMBROS = {
      api: função que confere a compra pelo e-mail (fica neste site, em api/membros-entrar.js). */
   modoDemo: false,
   api: "/api/membros-entrar",
+  // galeria (01/01/2027): cada pintura abre grande e baixa direto, com os nomes em português (api/_nomes-pt.js).
+  // Sem esta linha, ou se a galeria falhar, a coleção mostra os botões das pastas do Drive.
+  apiArtes: "/api/membros-artes",
 
   metaPixelId: "1781303226340709",
   clarityId: "yyc0uitibt",
 
   suporte: {
     email: "support@vesprowallpapers.com",
-    whatsapp: "5511989455471"   // só números, com DDI
+    whatsapp: "5511989455471",  // só números, com DDI
+    instagram: "vesprowallpapers.co"   // 01/01/2027: o mesmo @ do mundo (confirmado por ele); aparece no rodapé "Precisa de ajuda?"
   },
 
   /* ---------- Coleções ----------
@@ -72,7 +76,7 @@ window.MEMBROS = {
     exclusivas: {
       universo: "wallpapers", ordem: 5, qtd: "200+", so: "acervo",
       nome: "VESPRO Exclusive Expansion™",
-      capa: "membros/limpas/exclusivas-capa.webp",
+      capa: "membros/limpas/exclusivas-capa-mundo.webp",   // 01/01/2027: a pantera, igual ao mundo (o céu lembrava o logo antigo)
       artes: ["membros/limpas/exclusivas-01.webp","membros/limpas/exclusivas-02.webp","membros/limpas/exclusivas-03.webp"],
       downloads: ["pasta"]
     },

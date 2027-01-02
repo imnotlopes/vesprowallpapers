@@ -2,6 +2,7 @@
    lê a versão simples da pasta (embeddedfolderview), do mesmo jeito que o site da marca.
    Arte nova na pasta aparece sozinha na área. Os links vêm do banco; nenhum fica neste arquivo. */
 const { NOMES, FILMES } = require("./_nomes.js");
+const { NOMES_PT, FILMES_PT } = require("./_nomes-pt.js");
 
 const TTL = 10 * 60 * 1000;
 const cache = new Map();
@@ -49,17 +50,17 @@ function telaDaPasta(nome) {
   return "";
 }
 
-// Título em inglês pelo nome do arquivo; sem título, a página mostra o número da arte
+// Título pelo nome do arquivo: n em inglês, pt em português (área do Brasil); sem título, a página mostra o número da arte
 function titulo(k) {
   const f = k.match(/^impasto-(.+)-(\d+)$/);
-  if (f && FILMES[f[1]]) return { n: FILMES[f[1]], filme: true };
-  let b = k.replace(/^(cel-)?(?!911-)\d{2,3}-/, ""), antes, fim = "";
+  if (f && FILMES[f[1]]) return { n: FILMES[f[1]], pt: FILMES_PT[f[1]], filme: true };
+  let b = k.replace(/^(cel-)?(?!911-)\d{2,3}-/, ""), antes, fim = "", fimPt = "";
   do {
     antes = b;
-    b = b.replace(/-(noir|dourada)$/, (_, v) => { fim = v === "noir" ? " Noir" : " in Gold"; return ""; })
+    b = b.replace(/-(noir|dourada)$/, (_, v) => { fim = v === "noir" ? " Noir" : " in Gold"; fimPt = v === "noir" ? " Noir" : " em dourado"; return ""; })
       .replace(/-(ipad|ultrawide|ultra|celular|phone|mobile|desktop|pc|png|jpe?g|webp|2k|4k|hd|lock|lockscreen|\d{6,})$/, "");
   } while (b !== antes);
-  return NOMES[b] ? { n: NOMES[b] + fim } : {};
+  return NOMES[b] ? { n: NOMES[b] + fim, pt: (NOMES_PT[b] || NOMES[b]) + fimPt } : {};
 }
 
 async function juntarPasta(id, tela, prof, saida) {
@@ -75,7 +76,7 @@ const vez = (a) => (PRIMEIRO.indexOf(a.n) + 1) || PRIMEIRO.length + 1;
 
 /* Artes de uma coleção, separadas por tela: [{ tela, artes: [{ id, n, c }] }]  (n = título, c = número da cena nos filmes).
    Se alguma pasta não responder, dá erro: a página mostra os botões das pastas, e ninguém vê a coleção pela metade. */
-async function artesDaColecao(colecao, links) {
+async function artesDaColecao(colecao, links, pais) {
   links = links || {};
   const saida = { desktop: [], celular: [], ipad: [], ultrawide: [] };
   if (colecao === "exclusivas") {
@@ -93,10 +94,13 @@ async function artesDaColecao(colecao, links) {
     const conta = {};
     for (const a of artes) {
       const x = a.n && (conta[a.n] = (conta[a.n] || 0) + 1);
-      if (a.filme) { if (cenas[a.n] > 1) a.c = x; } else if (x > 1) a.n += " " + "I".repeat(x); // outra pintura da mesma cena
+      if (a.filme) { if (cenas[a.n] > 1) a.c = x; } else if (x > 1) { a.n += " " + "I".repeat(x); if (a.pt) a.pt += " " + "I".repeat(x); } // outra pintura da mesma cena
       delete a.filme;
     }
-    return { tela, artes: artes.sort((a, b) => vez(a) - vez(b)) };
+    // ordena pelo nome em inglês (PRIMEIRO) e só depois troca para o português
+    artes.sort((a, b) => vez(a) - vez(b));
+    for (const a of artes) { if (pais === "br" && a.pt) a.n = a.pt; delete a.pt; }
+    return { tela, artes };
   }).filter((s) => s.artes.length);
 }
 
