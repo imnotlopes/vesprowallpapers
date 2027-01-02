@@ -24,6 +24,7 @@ window.MEMBROS = {
   // galeria (01/01/2027): cada pintura abre grande e baixa direto, com os nomes em português (api/_nomes-pt.js).
   // Sem esta linha, ou se a galeria falhar, a coleção mostra os botões das pastas do Drive.
   apiArtes: "/api/membros-artes",
+  pastasNaGaleria: true,   // 02/01/2027, pedido dele: com a galeria, também a opção de baixar as pastas pelo Google Drive
 
   metaPixelId: "1781303226340709",
   clarityId: "yyc0uitibt",

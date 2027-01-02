@@ -73,6 +73,8 @@ window.TEXTOS = {
     },
     // galeria com download por pintura (áreas com "apiArtes")
     abra_uma: "Abra uma pintura para ver em tamanho grande e baixar.",
+    drive_titulo: "Prefere baixar pelo Google Drive?",
+    drive_sub: "As mesmas pinturas, em pastas, para baixar todas de uma vez.",
     pasta_inteira: "Abrir a pasta completa",
     baixar: "Baixar",
     baixando: "Começando o download...",

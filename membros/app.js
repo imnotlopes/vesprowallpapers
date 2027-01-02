@@ -481,6 +481,8 @@
         (g.secoes.length < 2 ? "" : '<div class="telas" role="group" aria-label="' + esc(t("telas_rotulo")) + '">' + g.secoes.map(function (s) {
           return '<button class="tela" type="button" data-tela="' + s.tela + '" aria-pressed="' + (s.tela === tela) + '"><span class="ic">' + ICONES[s.tela] + "</span><span><b>" + esc(nomes[s.tela]) + "</b><small>" + esc(t("arquivos", { n: s.artes.length })) + "</small></span></button>";
         }).join("") + "</div>") +
+        // opção do Drive (config "pastasNaGaleria", Brasil desde 02/01/2027): quem preferir baixa as pastas inteiras
+        (C.pastasNaGaleria ? '<details class="drive"><summary>' + esc(t("drive_titulo")) + '</summary><p class="sec-sub">' + esc(t("drive_sub")) + "</p>" + botoesPastas(id) + "</details>" : "") +
         '<ul class="artes" data-de="' + tela + '">' + artes.map(function (a, i) {
           return '<li><button class="arte" type="button" data-abrir="' + i + '" aria-haspopup="dialog"><span class="foto"><img ' + (a.src ? 'src="' + a.src + '"' : 'data-id="' + esc(a.id) + '"') + ' alt="" loading="lazy" decoding="async"></span><span class="nome">' + esc(nomeArte(a, i)) + "</span></button></li>";
         }).join("") + "</ul>";

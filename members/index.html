@@ -358,6 +358,13 @@ footer p{margin:4px 0}
 /* ---------- galeria com download por pintura (body.nova: áreas com "apiArtes"), igual ao site da marca ---------- */
 .nova :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 .telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 0}
+.drive{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+.drive[open]{border-color:rgba(217,184,120,.45);padding-bottom:14px}
+.drive summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 14px;font-size:14px;font-weight:600;color:var(--gold2)}
+.drive summary::-webkit-details-marker{display:none}
+.drive summary:after{content:"+";font-size:20px;font-weight:400;color:var(--gold);line-height:1}
+.drive[open] summary:after{content:"−"}
+.drive .sec-sub{margin:0 14px}.drive .downloads{margin:12px 14px 0}
 .tela{display:flex;align-items:center;gap:11px;text-align:left;color:#fff;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 12px}
 .tela .ic{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(217,184,120,.14);color:var(--gold);display:flex;align-items:center;justify-content:center}
 .tela .ic svg{width:19px;height:19px}
